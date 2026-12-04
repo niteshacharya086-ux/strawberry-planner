@@ -1,5 +1,5 @@
-<!doctype html><html data-theme=dark><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"></head><body class="guild-gate-open"><style id="guild-entry-style">
-body.guild-gate-open{overflow:hidden!important}
+<!doctype html><html data-theme=dark class=guild-gate-open><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"></head><body class="guild-gate-open"><style id="guild-entry-style">
+html.guild-gate-open,body.guild-gate-open{overflow:hidden!important}
 body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,body.guild-motion-off .ambient-runner-layer{display:none!important}
 .guild-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(ellipse at 80% 12%,rgba(77,146,191,.22),transparent 34%),linear-gradient(130deg,#050b13eF,#101528f2 48%,#160e20f4);backdrop-filter:blur(12px);color:#f5f3ed;font-family:var(--font-body,system-ui,sans-serif)}
 .guild-gate[hidden]{display:none}
@@ -859,7 +859,7 @@ guildForm.addEventListener('submit',function(e){
   e.preventDefault();var name=guildInput.value.trim();if(!name){guildInput.focus();return}
   guildProfile={name:name.slice(0,28),motion:guildMotion.checked};
   try{localStorage.setItem(guildProfileKey,JSON.stringify(guildProfile))}catch(_){/* Entry still works when storage is disabled. */}
-  document.body.classList.toggle('guild-motion-off',!guildProfile.motion);document.body.classList.remove('guild-gate-open');applyGuildBrand(guildProfile.name);guildGate.hidden=true;
+  document.body.classList.toggle('guild-motion-off',!guildProfile.motion);document.body.classList.remove('guild-gate-open');document.documentElement.classList.remove('guild-gate-open');applyGuildBrand(guildProfile.name);guildGate.hidden=true;
 });
 if(!S||!S.players){S=sample()}
 S=normalize(S);
