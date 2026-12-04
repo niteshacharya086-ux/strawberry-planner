@@ -455,7 +455,7 @@ footer{position:relative;min-height:88px;display:grid;place-items:center;color:v
 @keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fx{display:none}}
-/* Decorative characters sit behind the app and only appear with a custom wallpaper. */
+/* Decorative characters sit behind the app when a theme or custom wallpaper is active. */
 .ambient-life{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;user-select:none}
 body:not(.wallpaper-active) .ambient-life{display:none}
 .ambient-fish-layer{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;user-select:none}
@@ -486,7 +486,8 @@ body.map-bottom-peek .ambient-runner.duck{transform:translateX(0);animation:duck
 body.map-bottom-peek .ambient-runner.waiting{opacity:0;visibility:hidden;pointer-events:none;animation-play-state:paused!important}
 body.map-bottom-peek .ambient-runner>img.runner-art{animation:runner-body-motion .56s ease-in-out infinite}
 body.map-bottom-peek .ambient-runner.sprinting>img.runner-art{animation:runner-sprint-motion .3s ease-in-out infinite alternate}
-#runnerRunway{position:absolute;left:0;right:0;top:auto;bottom:8px;height:0;width:100%;pointer-events:none}
+#runnerRunway{position:relative;width:100%;height:96px;pointer-events:none}
+#editorStage.video-mode #runnerRunway{height:0}
 .ambient-runner::after{content:"";position:absolute;z-index:0;left:-42px;bottom:12px;width:55px;height:38px;opacity:0;background:radial-gradient(ellipse at 22% 68%,rgba(248,248,250,.82) 0 18%,transparent 40%),radial-gradient(ellipse at 58% 42%,rgba(224,227,232,.74) 0 22%,transparent 44%),radial-gradient(ellipse at 78% 74%,rgba(251,251,253,.8) 0 17%,transparent 42%);filter:blur(2px);pointer-events:none}
 .ambient-runner.sprinting::after{opacity:.95;animation:cartoon-smoke .3s ease-out infinite alternate}
 .ambient-runner.sprinting>img.runner-art{animation:runner-sprint-motion .3s ease-in-out infinite alternate}
@@ -919,10 +920,13 @@ guildForm.addEventListener('submit',function(e){
   e.preventDefault();var name=guildInput.value.trim();if(!name){guildInput.focus();return}
   guildProfile={name:name.slice(0,28),motion:guildMotion.checked};
   try{localStorage.setItem(guildProfileKey,JSON.stringify(guildProfile))}catch(_){/* Entry still works when storage is disabled. */}
+  if(guildProfile.motion){S.wallpaperFishOn=true;S.wallpaperRunnersOn=true;save()}
   document.body.classList.toggle('guild-motion-off',!guildProfile.motion);document.documentElement.setAttribute('data-theme','war');applyWallpaper();document.body.classList.remove('guild-gate-open');document.documentElement.classList.remove('guild-gate-open');applyGuildBrand(guildProfile.name);guildGate.hidden=true;if(typeof labelThemeButton==='function')labelThemeButton();
 });
 if(!S||!S.players){S=sample()}
 S=normalize(S);
+var runnerRestoreKey='straw-runner-restore-v1';
+try{if(guildProfile.motion!==false&&localStorage.getItem(runnerRestoreKey)!=='1'){S.wallpaperRunnersOn=true;localStorage.setItem(runnerRestoreKey,'1');setTimeout(function(){save()},0)}}catch(_){if(guildProfile.motion!==false)S.wallpaperRunnersOn=true}
 (function(){
   var demo=['Lin Yue','Shen Wu','Bai Ling','Mo Han','Qing Luo','Tang Rui','Zhao Fei','Yun Xi','Enemy 1','Enemy 2','Enemy 3'];
   var names=S.players.map(function(p){return p.name}).sort().join('|');
@@ -1584,7 +1588,7 @@ function addMarker(file){
 var wrapEl=(function(){var w=document.createElement('div');w.id='mapScroll';
   w.style.cssText='position:relative;width:100%;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px var(--line);aspect-ratio:var(--ar,1.9)';
   map.parentNode.insertBefore(w,map);w.appendChild(map);
-  map.style.border='0';map.style.borderRadius='0';map.style.maxWidth='none';var runway=document.createElement('div');runway.id='runnerRunway';runway.setAttribute('aria-hidden','true');var footer=document.querySelector('footer');if(footer)footer.appendChild(runway);return w})();
+  map.style.border='0';map.style.borderRadius='0';map.style.maxWidth='none';var runway=document.createElement('div');runway.id='runnerRunway';runway.setAttribute('aria-hidden','true');w.insertAdjacentElement('afterend',runway);return w})();
 function applyMapSize(fx,fy){
   var v=S.mapSize||100,vw=wrapEl.clientWidth,vh=wrapEl.clientHeight,ow=map.offsetWidth,oh=map.offsetHeight;
   if(typeof fx!=='number'){fx=.5;fy=.5}
