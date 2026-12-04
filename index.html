@@ -152,7 +152,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 h2{font-size:22px;font-weight:800;letter-spacing:-.01em}
 .wrap{max-width:2000px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
-body.wallpaper-active .wrap{position:relative;z-index:1}
+body.wallpaper-surface .wrap{position:relative;z-index:1}
 
 /* ---- header ---- */
 header{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
@@ -191,18 +191,18 @@ input[type=checkbox]{accent-color:var(--accent);width:17px;height:17px}
 .layout{display:grid;grid-template-columns:minmax(270px,330px) minmax(0,1fr);gap:24px;align-items:start}
 @media (max-width:820px){.layout{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border:2px solid var(--edge);border-radius:var(--r-panel);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;box-shadow:6px 6px 0 var(--shd)}
-body.wallpaper-active .panel,body.wallpaper-active .tcard,body.wallpaper-active .rbox,body.wallpaper-active .tpl,body.wallpaper-active #videoTools,body.wallpaper-active .scz,body.wallpaper-active .rvh{background:var(--panel)!important;background:color-mix(in srgb,var(--panel) 42%,transparent)!important;box-shadow:none}
-body.wallpaper-active .layout>aside>.panel-h:first-child{background:transparent;color:var(--fg);border-bottom-color:transparent}
-body.wallpaper-active .layout>section>.tabs{background:transparent;border-bottom-color:transparent}
-:root[data-theme="light"] body.wallpaper-active .layout>section>.tabs .tab:not(.on),:root[data-theme="anime"] body.wallpaper-active .layout>section>.tabs .tab:not(.on){background:var(--panel);color:var(--fg);border-color:var(--edge)}
-:root[data-theme="light"] body.wallpaper-active .layout>section>.tabs .btn,:root[data-theme="anime"] body.wallpaper-active .layout>section>.tabs .btn{background:var(--panel);color:var(--fg);border-color:var(--edge)}
-body.wallpaper-active .brand .sub,body.wallpaper-active .brand .tag{background:var(--panel);background:color-mix(in srgb,var(--panel) 88%,transparent)}
-body.wallpaper-active #toolbar{background:var(--panel)!important;background:color-mix(in srgb,var(--panel) 26%,transparent)!important;border:1px solid var(--line);border-radius:var(--r-card);padding:8px}
-:root[data-theme] body.wallpaper-active .panel,:root[data-theme] body.wallpaper-active .tcard,:root[data-theme] body.wallpaper-active .rbox,:root[data-theme] body.wallpaper-active .tpl,:root[data-theme] body.wallpaper-active #videoTools,:root[data-theme] body.wallpaper-active .scz,:root[data-theme] body.wallpaper-active .rvh{background:color-mix(in srgb,var(--panel) 42%,transparent)!important;box-shadow:none!important}
-:root[data-theme] body.wallpaper-active #toolbar{background:color-mix(in srgb,var(--panel) 26%,transparent)!important}
-body.wallpaper-active .map{background-color:var(--map)}
-body.wallpaper-active .tcard .th,body.wallpaper-active .rvh{background:transparent}
-body.wallpaper-active .tcard.dropx{background:var(--glow)!important}
+body.wallpaper-surface .panel,body.wallpaper-surface .tcard,body.wallpaper-surface .rbox,body.wallpaper-surface .tpl,body.wallpaper-surface #videoTools,body.wallpaper-surface .scz,body.wallpaper-surface .rvh{background:var(--panel)!important;background:color-mix(in srgb,var(--panel) 42%,transparent)!important;box-shadow:none}
+body.wallpaper-surface .layout>aside>.panel-h:first-child{background:transparent;color:var(--fg);border-bottom-color:transparent}
+body.wallpaper-surface .layout>section>.tabs{background:transparent;border-bottom-color:transparent}
+:root[data-theme="light"] body.wallpaper-surface .layout>section>.tabs .tab:not(.on),:root[data-theme="anime"] body.wallpaper-surface .layout>section>.tabs .tab:not(.on){background:var(--panel);color:var(--fg);border-color:var(--edge)}
+:root[data-theme="light"] body.wallpaper-surface .layout>section>.tabs .btn,:root[data-theme="anime"] body.wallpaper-surface .layout>section>.tabs .btn{background:var(--panel);color:var(--fg);border-color:var(--edge)}
+body.wallpaper-surface .brand .sub,body.wallpaper-surface .brand .tag{background:var(--panel);background:color-mix(in srgb,var(--panel) 88%,transparent)}
+body.wallpaper-surface #toolbar{background:var(--panel)!important;background:color-mix(in srgb,var(--panel) 26%,transparent)!important;border:1px solid var(--line);border-radius:var(--r-card);padding:8px}
+:root[data-theme] body.wallpaper-surface .panel,:root[data-theme] body.wallpaper-surface .tcard,:root[data-theme] body.wallpaper-surface .rbox,:root[data-theme] body.wallpaper-surface .tpl,:root[data-theme] body.wallpaper-surface #videoTools,:root[data-theme] body.wallpaper-surface .scz,:root[data-theme] body.wallpaper-surface .rvh{background:color-mix(in srgb,var(--panel) 42%,transparent)!important;box-shadow:none!important}
+:root[data-theme] body.wallpaper-surface #toolbar{background:color-mix(in srgb,var(--panel) 26%,transparent)!important}
+body.wallpaper-surface .map{background-color:var(--map)}
+body.wallpaper-surface .tcard .th,body.wallpaper-surface .rvh{background:transparent}
+body.wallpaper-surface .tcard.dropx{background:var(--glow)!important}
 .panel-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .layout>aside>.panel-h:first-child{background:var(--accent);color:#fff;margin:-16px -16px 2px;padding:13px 18px;border-radius:calc(var(--r-panel) - 3px) calc(var(--r-panel) - 3px) 0 0;border-bottom:2px solid var(--edge)}
 .layout>aside>.panel-h:first-child .count{color:#fff;opacity:.85}
@@ -874,6 +874,8 @@ function loadTab(t){MAPKEYS.forEach(function(k){S[k]=t[k]})}
 function serialize(){stashTab();return {players:S.players,icons:S.icons,teamCount:S.teamCount||1,mapSize:S.mapSize||100,penW:S.penW||4,userIcons:S.userIcons,hiddenIcons:S.hiddenIcons||[],iconLabels:S.iconLabels||{},pool:S.pool,tabs:S.tabs,active:S.active,wallpaper:S.wallpaper||null,wallpaperShade:S.wallpaperShade,wallpaperFishOn:S.wallpaperFishOn!==false,wallpaperRunnersOn:S.wallpaperRunnersOn!==false}}
 function applyWallpaper(){
   var b=document.body;
+  var themeForWallpaper=document.documentElement.getAttribute('data-theme');
+  b.classList.toggle('wallpaper-surface',!!S.wallpaper||['light','dark','war','anime'].indexOf(themeForWallpaper)>=0);
   b.classList.toggle('wallpaper-active',!!S.wallpaper);
   b.classList.toggle('wallpaper-fish-off',S.wallpaperFishOn===false);
   b.classList.toggle('wallpaper-runners-off',S.wallpaperRunnersOn===false);
