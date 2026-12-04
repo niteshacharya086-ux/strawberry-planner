@@ -1351,8 +1351,9 @@ function ensurePresentationUI(){
   document.body.appendChild(root);presentationRoot=root;
   root.querySelector('[data-pres-exit]').onclick=closePresentation;
   root.querySelector('[data-pres-prev]').onclick=function(){showPresentationSlide(presentationIndex-1)};
-  root.querySelector('[data-pres-next]').onclick=function(){showPresentationSlide(presentationIndex+1)};
+  root.querySelector('[data-pres-next]').onclick=function(){if(presentationIndex>=presentationSlides.length-1)closePresentation();else showPresentationSlide(presentationIndex+1)};
   root.querySelector('[data-pres-full]').onclick=togglePresentationFullscreen;
+  window.addEventListener('resize',function(){if(presentationRoot&&!presentationRoot.hidden)showPresentationSlide(presentationIndex)});
   document.addEventListener('keydown',function(e){
     if(!presentationRoot||presentationRoot.hidden)return;
     if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closePresentation();return}
