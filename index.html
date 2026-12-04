@@ -1,24 +1,24 @@
 <!doctype html><html data-theme=dark class=guild-gate-open><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"></head><body class="guild-gate-open"><style id="guild-entry-style">
 html.guild-gate-open,body.guild-gate-open{overflow:hidden!important}
 body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,body.guild-motion-off .ambient-runner-layer{display:none!important}
-.guild-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;overflow-x:hidden;overflow-y:auto;background:linear-gradient(135deg,rgba(7,10,11,.76),rgba(17,22,23,.58)),url("assets/guild-battlefield.png") center/cover no-repeat,#111719;color:#f4eee0;font-family:var(--font-body,system-ui,sans-serif)}
+.guild-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;overflow-x:hidden;overflow-y:auto;background:linear-gradient(135deg,rgba(5,12,20,.78),rgba(13,25,39,.58)),url("assets/wwm-login-background.png") center/cover no-repeat,#09121d;backdrop-filter:blur(3px);color:#f5f3ed;font-family:var(--font-body,system-ui,sans-serif)}
 .guild-gate[hidden]{display:none}
-.guild-gate:before,.guild-gate:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(212,179,111,.2);border-radius:50%;width:min(72vw,800px);aspect-ratio:1;right:-18vw;top:-35vw;box-shadow:0 0 0 28px rgba(212,179,111,.035),0 0 0 68px rgba(212,179,111,.025)}
+.guild-gate:before,.guild-gate:after{content:"";position:absolute;pointer-events:none;border:1px solid rgba(191,216,235,.17);border-radius:50%;width:min(72vw,800px);aspect-ratio:1;right:-18vw;top:-35vw;box-shadow:0 0 0 28px rgba(191,216,235,.025),0 0 0 68px rgba(191,216,235,.025)}
 .guild-gate:after{width:min(45vw,500px);right:-9vw;top:-21vw}
-.guild-card{position:relative;isolation:isolate;width:min(1040px,100%);min-height:min(660px,calc(100dvh - 48px));display:grid;grid-template-columns:1.12fr .88fr;border:1px solid rgba(205,174,112,.64);border-radius:24px;overflow:hidden;background:linear-gradient(90deg,rgba(10,15,16,.04) 0%,rgba(10,15,16,.12) 48%,rgba(12,17,18,.78) 66%,rgba(11,16,17,.91) 100%),url("assets/guild-battlefield.png") center/cover no-repeat,#101719;box-shadow:0 28px 100px #000b,0 0 0 5px rgba(194,157,93,.1)}
-.guild-art{position:relative;min-height:570px;background:#20282a url("assets/guild-duel.png") 38% center/cover no-repeat}
-.guild-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 58%,rgba(13,18,18,.46) 100%),linear-gradient(0deg,rgba(9,13,14,.72),transparent 54%)}
-.guild-art:after{content:"江湖 · WAR COUNCIL";position:absolute;z-index:3;left:32px;bottom:28px;color:#e6cc92;letter-spacing:.2em;font:700 11px/1.5 system-ui,sans-serif;text-shadow:0 2px 12px #000}
-.guild-art-caption{position:absolute;z-index:3;left:32px;top:30px;padding:9px 13px;border:1px solid #d4b9798c;border-radius:4px;background:rgba(15,19,19,.78);color:#f0deb5;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 3px 12px #0006}
+.guild-card{position:relative;isolation:isolate;width:min(1040px,100%);min-height:min(660px,calc(100dvh - 48px));display:grid;grid-template-columns:1.12fr .88fr;border:1px solid rgba(195,219,237,.62);border-radius:30px;overflow:hidden;background:linear-gradient(90deg,rgba(8,16,26,.04) 0%,rgba(8,16,26,.08) 48%,rgba(9,19,31,.62) 66%,rgba(8,16,27,.86) 100%),url("assets/wwm-login-background.png") center/cover no-repeat,#0d1420;box-shadow:0 28px 100px #0009,0 0 0 6px rgba(178,211,235,.08)}
+.guild-art{position:relative;min-height:570px;background:transparent}
+.guild-art:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 78%,rgba(8,16,26,.28) 100%),linear-gradient(0deg,rgba(8,16,26,.42),transparent 48%)}
+.guild-art:after{content:"江湖 · WHERE WINDS MEET";position:absolute;left:32px;bottom:28px;color:#d9e9f4;letter-spacing:.24em;font:600 11px/1.5 system-ui,sans-serif;text-shadow:0 2px 12px #000}
+.guild-art-caption{position:absolute;left:32px;top:30px;padding:9px 13px;border:1px solid #c2d9eb5c;border-radius:99px;background:#07101c80;color:#e0edf6;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
 .guild-art-scenes{position:absolute;z-index:2;right:22px;bottom:70px;display:grid;gap:9px;width:min(148px,30%)}
 .guild-scene{position:relative;overflow:hidden;aspect-ratio:1.62;margin:0;border:1px solid rgba(220,190,131,.82);background:#111719;box-shadow:0 5px 16px #0009}
 .guild-scene img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.76) contrast(1.06)}
 .guild-scene:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(8,11,12,.88))}
 .guild-scene figcaption{position:absolute;z-index:1;left:7px;right:5px;bottom:5px;color:#eee1c5;font-size:8px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 4px #000}
-.guild-form{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px);background:linear-gradient(145deg,rgba(17,24,25,.91),rgba(18,23,24,.96) 60%,rgba(22,23,21,.96));backdrop-filter:blur(8px)}
-.guild-kicker{color:#d4b777;font-size:10px;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
-.guild-title{margin:14px 0 8px;color:#f4ebd9;font:800 clamp(30px,4vw,48px)/1.06 var(--font-display,Georgia,serif);letter-spacing:-.035em;text-shadow:0 2px 18px #0009}
-.guild-lead{margin:0 0 32px;color:#c2bcad;font-size:14px;line-height:1.65}
+.guild-form{position:relative;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px);background:linear-gradient(145deg,rgba(13,27,42,.78),rgba(12,20,33,.90) 60%,rgba(13,20,31,.92));backdrop-filter:blur(9px)}
+.guild-kicker{color:#c5d9e8;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.guild-title{margin:14px 0 8px;color:#fffaf0;font:800 clamp(30px,4vw,48px)/1.06 var(--font-display,Georgia,serif);letter-spacing:-.04em}
+.guild-lead{margin:0 0 32px;color:#b9c1c9;font-size:14px;line-height:1.65}
 .guild-name-label{display:block;margin:0 0 9px;color:#eadfc7;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .guild-name-field{width:100%;box-sizing:border-box;padding:15px 16px;border:1px solid #a98b55;border-radius:6px;outline:none;background:rgba(8,12,13,.88);color:#f5ead5;font:700 18px/1.2 var(--font-display,Georgia,serif);box-shadow:inset 0 2px 10px #0007;transition:border .18s,box-shadow .18s}
 .guild-name-field:focus{border-color:#e0bf78;box-shadow:0 0 0 3px #d2ad612e,inset 0 2px 10px #0007}
@@ -35,21 +35,22 @@ body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,bo
 .guild-wordmark{display:flex;align-items:center;gap:12px;max-width:min(42vw,540px);font-size:clamp(25px,3vw,42px)!important;letter-spacing:.08em!important}.guild-crest{position:relative;isolation:isolate;display:grid;place-items:center;flex:0 0 auto;width:48px;height:55px;filter:drop-shadow(0 3px 3px #05070a99)}.guild-crest:before{content:"";position:absolute;inset:0;clip-path:polygon(50% 0,94% 16%,88% 70%,50% 100%,12% 70%,6% 16%);background:linear-gradient(145deg,#f2d58e,#8d6332 48%,#c3974d)}.guild-crest-field{position:absolute;inset:3px;clip-path:polygon(50% 0,94% 16%,88% 70%,50% 100%,12% 70%,6% 16%);background:radial-gradient(ellipse at 50% 18%,#74313a,#321a23 68%,#17131a)}.guild-crest-weapons{position:absolute;z-index:1;color:#e8cc8c;font:28px/1 "Segoe UI Symbol",serif;opacity:.78;transform:rotate(-12deg)}.guild-crest-letter{position:relative;z-index:2;color:#fff0c4;font:900 19px/1 Georgia,serif;text-shadow:0 2px 2px #1b0d12,1px 0 #6b4b25}.guild-word{overflow:hidden;color:#f0dfba;font-family:Georgia,"Times New Roman",serif;font-variant:small-caps;font-weight:800;letter-spacing:.095em;text-shadow:1px 2px 0 #24161b,2px 3px 0 #73502d;text-overflow:ellipsis;white-space:nowrap}.guild-guild-sub{color:#d4e4ef!important}
 @media(max-width:760px){.guild-gate{padding:12px}.guild-card{grid-template-columns:1fr;min-height:0;max-width:500px;border-radius:18px;background-position:30% center}.guild-art{min-height:220px;max-height:30vh;background-position:38% 42%}.guild-art:before{background:linear-gradient(0deg,rgba(12,17,18,.65) 0%,transparent 76%)}.guild-art:after{left:18px;bottom:13px;font-size:9px}.guild-art-caption{left:16px;top:14px;padding:7px 10px;font-size:8px}.guild-art-scenes{right:12px;bottom:38px;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;width:min(190px,48%)}.guild-scene figcaption{left:4px;bottom:3px;font-size:6px;letter-spacing:.07em}.guild-form{padding:24px 26px 27px}.guild-title{font-size:34px}.guild-lead{margin-bottom:22px}.guild-name-hint{margin-bottom:16px}.guild-wordmark{max-width:62vw}}
 @media(max-height:720px) and (min-width:761px){.guild-card{min-height:min(600px,calc(100dvh - 32px))}.guild-art{min-height:500px}.guild-form{padding:30px 40px}.guild-lead{margin-bottom:20px}}
+.guild-name-label{color:#e2edf5}.guild-name-field{border-color:#9eb2c555;border-radius:13px;background:#080f19;color:#fff}.guild-name-field:focus{border-color:#a9cee5;box-shadow:0 0 0 4px #a9cee524,inset 0 2px 10px #0005}.guild-preview{border-color:#b8d1e535;border-radius:13px;background:linear-gradient(110deg,#9bbdd612,#9cc9df08)}.guild-motion-choice{border-color:#71849a38;border-radius:14px;background:#ffffff07}.guild-switch span{background:#384451}.guild-switch input:checked+span{background:#668eac}.guild-enter{border:1px solid #dceaf3;border-radius:14px;background:linear-gradient(120deg,#e1edf5,#91b3cb);color:#111c28;font-size:14px;letter-spacing:.08em;box-shadow:0 8px 26px #9dbed13d}.guild-enter:hover{filter:brightness(1.08)}
 @media(prefers-reduced-motion:reduce){.guild-gate *, .guild-gate *:before,.guild-gate *:after{transition:none!important}}
 </style>
 <section id="guildGate" class="guild-gate" aria-label="Guild entry">
  <div class="guild-card">
-  <div class="guild-art" role="img" aria-label="A duel in the Jianghu, with a burned citadel and guardian in the field reports"><span class="guild-art-caption">Frontline operations · Jianghu</span><div class="guild-art-scenes" aria-hidden="true"><figure class="guild-scene"><img src="assets/guild-battlefield.png" alt=""><figcaption>Fallen Citadel</figcaption></figure><figure class="guild-scene"><img src="assets/guild-guardian.png" alt=""><figcaption>Guardian Watch</figcaption></figure></div></div>
+  <div class="guild-art" role="img" aria-label="Moonlit wuxia mountains, a quiet river and a distant Jianghu pavilion"><span class="guild-art-caption">A new journey begins</span></div>
   <form class="guild-form" id="guildEntryForm">
-   <span class="guild-kicker">Where Winds Meet · War Council</span>
-   <h2 class="guild-title">Enter the War Council</h2>
-   <p class="guild-lead">Set your guild standard, then bring your roster, routes and battle plans to one command table.</p>
+   <span class="guild-kicker">Where Winds Meet · Strategy Hall</span>
+   <h2 class="guild-title">Enter your Jianghu</h2>
+   <p class="guild-lead">Give your battle planner a guild identity. Your roster and strategies stay in this browser.</p>
    <label class="guild-name-label" for="guildNameInput">Guild name</label>
    <input class="guild-name-field" id="guildNameInput" name="guild" maxlength="28" autocomplete="organization" placeholder="e.g. Moonlit Swords" required>
    <span class="guild-name-hint">This name becomes the title on your planner.</span>
    <div class="guild-preview" aria-live="polite"><span class="guild-preview-sigil" id="guildPreviewSigil" aria-hidden="true">✦</span><span class="guild-preview-copy"><small>Battle standard</small><strong id="guildPreviewName">Your guild name</strong></span></div>
    <label class="guild-motion-choice" for="guildMotionInput"><span class="guild-motion-copy"><b>Ambient animations</b><span>Fish, panda and duck on the planner</span></span><span class="guild-switch"><input id="guildMotionInput" type="checkbox" checked><span aria-hidden="true"></span></span></label>
-   <button class="guild-enter" type="submit">Enter the War Council <span aria-hidden="true">↗</span></button>
+   <button class="guild-enter" type="submit">Enter the Strategy Hall <span aria-hidden="true">↗</span></button>
    <p class="guild-local-note">Local guild profile · no password or account required</p>
   </form>
  </div>
@@ -65,32 +66,37 @@ body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,bo
 <style>/* Strawberry design system: jam red + seed yellow + leaf green on blush paper, aubergine ink.
    Stickers: 2px ink outlines, hard offset shadows, pill controls, chunky display type. */
 :root{
-  --bg:#FFEFF2; --panel:#FFFFFF; --fg:#26102F; --muted:#6E5A78; --line:#EBD7E4;
-  --edge:#26102F; --shd:#26102F; --dot:#F8C9D4;
-  --accent:#D4143D; --accent-fg:#FFFFFF; --seed:#FFC93C; --leaf:#14804A; --lilac:#F4EAF8; --strip:#26102F;
-  --ally:#2F6BFF; --enemy:#D4143D; --gold:#E0A100; --danger:#C4122F;
-  --map:#F5EDF9; --grid:#DFD0EA; --shadow:0 2px 0 rgba(38,16,47,.45);
+  --bg:#e9eef0; --panel:#f8faf9; --fg:#1e2a2e; --muted:#55656a; --line:#c7d1d2;
+  --edge:#586c70; --shd:#374144; --dot:#ccd6d5;
+  --accent:#557c8e; --accent-fg:#fff; --seed:#c4a267; --leaf:#507b59; --lilac:#e3e9e8; --strip:#34454a;
+  --ally:#3e80a7; --enemy:#b6554c; --gold:#b98742; --danger:#ad4943;
+  --map:#f2f4f2; --grid:#d2dcda; --shadow:0 2px 0 rgba(38,52,57,.3);
   --glow:color-mix(in srgb,var(--seed) 45%,transparent);
   --font-display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif; --font-body:'Figtree',system-ui,'Segoe UI',sans-serif;
   --r-panel:24px; --r-card:18px; --r-ctl:14px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#170B1E; --panel:#2B1834; --fg:#FFF5FA; --muted:#D3C0E2; --line:#553861;
-  --edge:#B27BC7; --shd:#07030B; --dot:#2A1636;
-  --accent:#FF3F67; --accent-fg:#FFFFFF; --seed:#FFD25E; --leaf:#3DDC97; --lilac:#482A56; --strip:#40224C;
-  --ally:#6C93FF; --enemy:#FF5A78; --gold:#FFD25E; --danger:#FF5A78;
-  --map:#2D1839; --grid:#3E2450; --shadow:0 2px 0 rgba(0,0,0,.55); color-scheme:dark}}
+  --bg:#101316; --panel:#1b2023; --fg:#e8e8e2; --muted:#b3b5af; --line:#3b4143;
+  --edge:#717578; --shd:#07090a; --dot:#282d30;
+  --accent:#aa7143; --accent-fg:#f6eee3; --seed:#c39259; --leaf:#788875; --lilac:#303437; --strip:#1c2225;
+  --ally:#94aebd; --enemy:#b85c50; --gold:#ce9e62; --danger:#bf554d;
+  --map:#161b1e; --grid:#2c3438; --shadow:0 2px 0 rgba(0,0,0,.55); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#170B1E; --panel:#2B1834; --fg:#FFF5FA; --muted:#D3C0E2; --line:#553861;
-  --edge:#B27BC7; --shd:#07030B; --dot:#2A1636;
-  --accent:#FF3F67; --accent-fg:#FFFFFF; --seed:#FFD25E; --leaf:#3DDC97; --lilac:#482A56; --strip:#40224C;
-  --ally:#6C93FF; --enemy:#FF5A78; --gold:#FFD25E; --danger:#FF5A78;
-  --map:#2D1839; --grid:#3E2450; --shadow:0 2px 0 rgba(0,0,0,.55); color-scheme:dark}
+  --bg:#101316; --panel:#1b2023; --fg:#e8e8e2; --muted:#b3b5af; --line:#3b4143;
+  --edge:#717578; --shd:#07090a; --dot:#282d30;
+  --accent:#aa7143; --accent-fg:#f6eee3; --seed:#c39259; --leaf:#788875; --lilac:#303437; --strip:#1c2225;
+  --ally:#94aebd; --enemy:#b85c50; --gold:#ce9e62; --danger:#bf554d;
+  --map:#161b1e; --grid:#2c3438; --shadow:0 2px 0 rgba(0,0,0,.55); color-scheme:dark}
 :root[data-theme="war"]{
   --bg:#111719; --panel:#20292b; --fg:#ece5d5; --muted:#bcb39e; --line:#485052;
   --edge:#9b8353; --shd:#090c0d; --dot:#2d3537; --accent:#c09149; --accent-fg:#171612; --seed:#d9b76e; --leaf:#80936e; --lilac:#37403f; --strip:#252f30;
   --ally:#8daec0; --enemy:#c66a59; --gold:#d9b76e; --danger:#ca6257;
   --map:#1d2528; --grid:#394448; --shadow:3px 3px 0 #090c0d; --r-panel:7px; --r-card:6px; --r-ctl:5px; color-scheme:dark}
+:root[data-theme="light"] .toolbar .btn:not(.primary):not(.on){background:#e3ebeb;color:#25383e;border-color:#829599}
+:root[data-theme="light"] .toolbar .btn:not(.primary):not(.on):hover{background:#d4e0e0}
+:root[data-theme="dark"] .toolbar .btn:not(.primary):not(.on){background:#242a2d;color:#e8e8e2;border-color:#717578}
+:root[data-theme="dark"] .toolbar .btn:not(.primary):not(.on):hover{background:#30383b}
+:root[data-theme="dark"] .row:not([class*="rc-"]){background:#242a2d;border-color:#555e61;color:#e8e8e2}
 :root[data-theme="war"] body{background-color:#111719;background-image:linear-gradient(rgba(10,15,17,.79),rgba(10,15,17,.86)),url("assets/guild-battlefield.png");background-position:center;background-size:cover;background-attachment:fixed;background-repeat:no-repeat}
 :root[data-theme="war"] .panel,:root[data-theme="war"] #videoTools,:root[data-theme="war"] .tcard,:root[data-theme="war"] .rbox,:root[data-theme="war"] .tpl{border-color:#76694d;background:linear-gradient(145deg,rgba(38,47,48,.96),rgba(25,33,35,.97));box-shadow:0 5px 18px #05070877,2px 2px 0 #090c0d}
 :root[data-theme="war"] .layout>aside>.panel-h:first-child,:root[data-theme="war"] .layout>section>.tabs{background:#252f30;color:#eee5d2;border-color:#796b4d}
@@ -871,6 +877,8 @@ function applyWallpaper(){
   b.classList.toggle('wallpaper-runners-off',S.wallpaperRunnersOn===false);
   if(S.wallpaper){var shade=numIn(S.wallpaperShade,0,.75,.35);b.style.backgroundImage='linear-gradient(rgba(16,8,22,'+shade+'),rgba(16,8,22,'+shade+')),url("'+S.wallpaper+'")';b.style.backgroundSize='cover,cover';b.style.backgroundPosition='center,center';b.style.backgroundAttachment='fixed,fixed';b.style.backgroundRepeat='no-repeat,no-repeat'}
   else if(document.documentElement.getAttribute('data-theme')==='war'){b.style.backgroundImage='linear-gradient(rgba(10,15,17,.79),rgba(10,15,17,.86)),url("assets/guild-battlefield.png")';b.style.backgroundSize='cover,cover';b.style.backgroundPosition='center,center';b.style.backgroundAttachment='fixed,fixed';b.style.backgroundRepeat='no-repeat,no-repeat'}
+  else if(document.documentElement.getAttribute('data-theme')==='dark'){b.style.backgroundImage='linear-gradient(rgba(8,10,12,.83),rgba(9,12,14,.89)),url("assets/guild-guardian.png")';b.style.backgroundSize='cover,cover';b.style.backgroundPosition='center,center';b.style.backgroundAttachment='fixed,fixed';b.style.backgroundRepeat='no-repeat,no-repeat'}
+  else if(document.documentElement.getAttribute('data-theme')==='light'){b.style.backgroundImage='linear-gradient(rgba(222,233,237,.52),rgba(226,235,236,.66)),url("assets/guild-duel.png")';b.style.backgroundSize='cover,cover';b.style.backgroundPosition='center,center';b.style.backgroundAttachment='fixed,fixed';b.style.backgroundRepeat='no-repeat,no-repeat'}
   else{b.style.backgroundImage='radial-gradient(var(--dot) 2px,transparent 2.4px)';b.style.backgroundSize='30px 30px';b.style.backgroundPosition='0 0';b.style.backgroundAttachment='';b.style.backgroundRepeat='repeat'}
 }
 var S=null;
