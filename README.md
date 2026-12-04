@@ -1,45 +1,63 @@
-# STRAW Where Winds Meet Planner
+# STRAW — Where Winds Meet Strategy Planner
 
-A browser-based strategy planner for **Where Winds Meet**. It runs as a static website; it does not need a backend or build step.
+Plan and present **Where Winds Meet** team strategies in your browser. STRAW is a static web app: no account, server-side service, build step, or package installation is required.
 
-## Features
+## Open the planner
 
-- Image and video map editors with separate backgrounds.
-- Import a map image or add a video file from your device as the map background.
-- Play and edit a device video in the dedicated video editor, with seek, skip, volume, speed, and opacity controls.
-- Scan labeled player screenshots for names, roles, weapons, and optional team numbers, then review the results.
-- Choose a planner wallpaper and tune its dimming from **Manage → Wallpaper**.
-- High contrast dark theme controls for placing players and map objectives.
-- Place players and markers, draw and annotate plans, and export strategies.
-- Store planner data in the current browser. No account is required.
+### Online
 
-## Publish on GitHub Pages
+Use the public GitHub Pages site:
 
-1. Open this folder in GitHub Desktop with **File → Add local repository**: `Strawberry_WhereWindsMeet_Planner_GitHub`.
-2. Commit the listed project files to `main`, then choose **Publish repository** and set it to **Public**.
-3. In the new GitHub repository, open **Settings → Pages** and select **Deploy from a branch**, then choose **main** and **/(root)**.
-4. GitHub Pages builds the static site from the root of `main`. Future commits to `main` publish automatically. The site URL appears under **Settings → Pages**.
+**[Open STRAW Planner](https://niteshacharya086-ux.github.io/strawberry-planner/)**
 
-If you prefer the GitHub website, create an empty public repository, then add this folder as the local repository in GitHub Desktop and set that new repository as its remote before pushing `main`.
+### On Windows
 
-The entry page is `index.html`, so no URL rewrite or application server is needed on GitHub Pages.
+1. Download the repository with **Code → Download ZIP**, then extract it.
+2. Open the extracted folder.
+3. Double-click `Start_Planner_Locally.cmd` and leave its window open while using the app.
 
-## Run locally on Windows
+The launcher opens `http://127.0.0.1:8765/` and serves the planner together with its local assets. If Windows blocks the script, open PowerShell in the project folder and run `powershell -ExecutionPolicy Bypass -File .\Start_Planner_Locally.ps1`.
 
-Double-click `Start_Planner_Locally.cmd` and keep the opened PowerShell window running. It opens the planner at `http://127.0.0.1:8765/`.
+### Other platforms
 
-## Video and browser storage notes
+Open `index.html` directly, or serve this folder with any static HTTP server. The hosted GitHub Pages site needs no local server.
 
-- Video files are imported from the device. Common browser supported formats include MP4 (H.264/AAC) and WebM; support varies by browser.
-- Device videos and strategy data are saved in the visitor's browser, not in this repository or a cloud account. Each visitor has their own data. Clearing browser site data can remove it; use the planner's strategy export to keep a backup.
-- GitHub Pages serves the app; it does not receive the visitor's maps or local video files through this project.
+## What’s included
 
-## License and included artwork
+- Separate image and video map editors. Import map images and local video files, then use the playback controls while planning.
+- Player rosters, team assignment, map markers, custom icons, drawing tools, labels, and screenshot roster scanning (OCR).
+- Wallpapers, themes, ambient fish and runners, and a full-screen strategy slideshow.
+- Browser-local strategy storage and export/import tools.
 
-No software license is included yet, so public visibility does not grant permission to reuse or redistribute the code. The planner HTML contains embedded images and fonts. Review the rights for all bundled artwork and add an appropriate license before inviting others to copy or modify the project. *Where Winds Meet* and related game materials belong to their respective owners.
+## Data and privacy
 
-Ambient sound credits:
+This project has no application backend. Maps, imported media, and strategies stay in that visitor’s browser unless the visitor chooses to export or share a file. GitHub Pages serves the app files; it does not receive local media or planner data through this project. Browser storage is tied to the browser and device, so export important plans as backups before clearing site data or changing devices.
 
-- The fish-catch meow is the MP3 provided by the project owner and is included as `assets/cat-cute-meow.mp3`.
-- The panda and duck runner sound is the MP3 provided by the project owner and is included as `assets/runner-running.mp3`.
-- The duck’s call is layered over the running sound and uses the MP3 provided by the project owner at `assets/duck-calling.mp3`.
+## Browser notes
+
+Use a current version of Microsoft Edge, Chrome, or Firefox for the best experience. Local video playback depends on the browser’s supported video and audio codecs; MP4 (H.264/AAC) and WebM are common choices. OCR loads its recognition engine and language data from a public CDN, so internet access is needed when using screenshot scanning. Use a clear, well-cropped roster screenshot and review the detected fields before saving.
+
+## Project files
+
+```text
+index.html                      Planner app
+assets/                         Wallpapers, icons, characters, and sound effects
+Start_Planner_Locally.cmd       Windows double-click launcher
+Start_Planner_Locally.ps1       Local static file server
+```
+
+There is no build step or dependency installation. GitHub Pages publishes the root `index.html` and the `assets/` directory.
+
+## Contributing
+
+1. Fork the repository and make a focused change.
+2. Keep asset references relative so the project works on GitHub Pages and from the local launcher.
+3. Before opening a pull request, check the changed feature in a current browser and confirm the image and video editors still work independently.
+
+## License and game artwork
+
+No software license is included. Public access to this repository does not grant permission to reuse or redistribute its code or artwork. Ask the project owner before reuse. *Where Winds Meet* and its game materials belong to their respective owners. Confirm you have redistribution rights for media you add to the repository.
+
+## Sound credits
+
+The project owner supplied the included ambient audio files: fish-catch meow (`assets/cat-cute-meow.mp3`), runner sound (`assets/runner-running.mp3`), and duck call (`assets/duck-calling.mp3`).
