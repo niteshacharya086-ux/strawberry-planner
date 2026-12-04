@@ -607,6 +607,7 @@ body.map-bottom-peek .ambient-runner.sprinting>img.runner-art{animation:runner-s
       <button class="btn" id="bPlayers" type="button">Players</button>
       <button class="btn" id="bManage" type="button">Manage</button>
       <button class="btn" id="bTheme" type="button">Theme</button>
+      <button class="btn" id="bGuildEntry" type="button" title="Return to guild entry">Guild Entry</button>
       <button class="btn" id="bExport" type="button">Export Strategy</button>
       <button class="btn" id="bImport" type="button">Import Strategy</button>
     </div>
@@ -876,7 +877,7 @@ function applyWallpaper(){
   var b=document.body;
   var themeForWallpaper=document.documentElement.getAttribute('data-theme');
   b.classList.toggle('wallpaper-surface',!!S.wallpaper||['light','dark','war','anime'].indexOf(themeForWallpaper)>=0);
-  b.classList.toggle('wallpaper-active',!!S.wallpaper);
+  b.classList.toggle('wallpaper-active',!!S.wallpaper||['light','dark','war','anime'].indexOf(themeForWallpaper)>=0);
   b.classList.toggle('wallpaper-fish-off',S.wallpaperFishOn===false);
   b.classList.toggle('wallpaper-runners-off',S.wallpaperRunnersOn===false);
   if(S.wallpaper){var shade=numIn(S.wallpaperShade,0,.75,.35);b.style.backgroundImage='linear-gradient(rgba(16,8,22,'+shade+'),rgba(16,8,22,'+shade+')),url("'+S.wallpaper+'")';b.style.backgroundSize='cover,cover';b.style.backgroundPosition='center,center';b.style.backgroundAttachment='fixed,fixed';b.style.backgroundRepeat='no-repeat,no-repeat'}
@@ -894,7 +895,7 @@ var guildGate=document.querySelector('#guildGate'),guildForm=document.querySelec
 var guildPreviewName=document.querySelector('#guildPreviewName'),guildPreviewSigil=document.querySelector('#guildPreviewSigil');
 function refreshGuildPreview(){var name=guildInput.value.trim().slice(0,28);guildPreviewName.textContent=name||'Your guild name';guildPreviewSigil.textContent=name?Array.from(name)[0].toUpperCase():'✦'}
 guildInput.addEventListener('input',refreshGuildPreview);
-guildInput.value=String(guildProfile.name||'').slice(0,28);guildMotion.checked=guildProfile.motion!==false;refreshGuildPreview();
+guildInput.value=String(guildProfile.name||'').slice(0,28);guildMotion.checked=guildProfile.motion!==false;document.body.classList.toggle('guild-motion-off',!guildMotion.checked);refreshGuildPreview();
 function applyGuildBrand(name){
   var guild=String(name||'').trim().slice(0,28)||'STRAW';
   var heading=document.querySelector('header h1'),sub=document.querySelector('header .sub'),footer=document.querySelector('footer');
@@ -909,6 +910,11 @@ function applyGuildBrand(name){
   if(footer)footer.textContent=guild+' · War Council Strategy';document.title=guild+' · War Council';
   var icon=document.querySelector('link[rel="icon"]');if(icon){var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#172033" d="M32 2 60 17v30L32 62 4 47V17z"/><path fill="#e4c47b" d="M32 8 54 20v24L32 56 10 44V20z"/><text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#172033">'+guild.slice(0,1).toUpperCase()+'</text></svg>';icon.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 }
+document.querySelector('#bGuildEntry').addEventListener('click',function(){
+  guildInput.value=String(guildProfile.name||'').slice(0,28);guildMotion.checked=guildProfile.motion!==false;refreshGuildPreview();
+  guildGate.hidden=false;document.body.classList.add('guild-gate-open');document.documentElement.classList.add('guild-gate-open');
+  guildInput.focus({preventScroll:true});
+});
 guildForm.addEventListener('submit',function(e){
   e.preventDefault();var name=guildInput.value.trim();if(!name){guildInput.focus();return}
   guildProfile={name:name.slice(0,28),motion:guildMotion.checked};
