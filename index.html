@@ -2787,7 +2787,8 @@ runnerPair.forEach(function(runner){
   runSound.preload='auto';duckSound.preload='auto';
   function stopSound(sound){sound.pause();sound.currentTime=0}
   function restartRunner(){
-    if(boostAnimation){boostAnimation.cancel();boostAnimation=null}
+    var completedBoost=boostAnimation;boostAnimation=null;
+    if(completedBoost)completedBoost.cancel();
     runner._boostAnimation=null;
     runner.style.animation='none';runner.style.left='';runner.style.transform='';runner.style.transition='';
     runner.classList.remove('waiting','sprinting','returning');
@@ -2807,7 +2808,6 @@ runnerPair.forEach(function(runner){
     boostAnimation=runner.animate([{left:startX+'px'},{left:endX+'px'}],{duration:duration,easing:'linear',fill:'forwards'});
     runner._boostAnimation=boostAnimation;
     boostAnimation.onfinish=function(){
-      boostAnimation=null;runner._boostAnimation=null;
       stopSound(runSound);if(runner.classList.contains('duck'))stopSound(duckSound);
       restartRunner();
     };
