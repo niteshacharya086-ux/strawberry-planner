@@ -1,4 +1,5 @@
-<!doctype html><html data-theme=dark><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"></head><body><style id="guild-entry-style">
+<!doctype html><html data-theme=dark><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"></head><body class="guild-gate-open"><style id="guild-entry-style">
+body.guild-gate-open{overflow:hidden!important}
 body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,body.guild-motion-off .ambient-runner-layer{display:none!important}
 .guild-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;overflow:auto;background:radial-gradient(ellipse at 80% 12%,rgba(77,146,191,.22),transparent 34%),linear-gradient(130deg,#050b13eF,#101528f2 48%,#160e20f4);backdrop-filter:blur(12px);color:#f5f3ed;font-family:var(--font-body,system-ui,sans-serif)}
 .guild-gate[hidden]{display:none}
@@ -17,6 +18,9 @@ body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,bo
 .guild-name-field{width:100%;box-sizing:border-box;padding:15px 16px;border:1px solid #9eb2c555;border-radius:13px;outline:none;background:#080f19;color:white;font:700 18px/1.2 var(--font-display,Georgia,serif);box-shadow:inset 0 2px 10px #0005;transition:border .18s,box-shadow .18s}
 .guild-name-field:focus{border-color:#e3c179;box-shadow:0 0 0 4px #e3c17924,inset 0 2px 10px #0005}
 .guild-name-hint{display:block;min-height:18px;margin:8px 0 22px;color:#8996a3;font-size:11px}
+.guild-preview{display:flex;align-items:center;gap:11px;margin:-8px 0 22px;padding:11px 13px;border:1px solid #d5bb7a35;border-radius:13px;background:linear-gradient(110deg,#d9b56c12,#9cc9df08)}
+.guild-preview-sigil{display:grid;place-items:center;flex:0 0 auto;width:34px;height:38px;clip-path:polygon(50% 0,92% 20%,84% 76%,50% 100%,16% 76%,8% 20%);background:linear-gradient(145deg,#f2dcaa,#b5874d);color:#172033;font:900 17px/1 Georgia,serif;box-shadow:0 4px 14px #d9b56c33}
+.guild-preview-copy{min-width:0}.guild-preview-copy small{display:block;color:#8e9aa7;font-size:9px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.guild-preview-copy strong{display:block;overflow:hidden;margin-top:3px;color:#f2ddb0;font:700 16px/1.15 var(--font-display,Georgia,serif);letter-spacing:.015em;text-overflow:ellipsis;white-space:nowrap}
 .guild-motion-choice{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 15px;border:1px solid #71849a38;border-radius:14px;background:#ffffff07}
 .guild-motion-copy b{display:block;color:#f3eee4;font-size:13px}.guild-motion-copy span{display:block;margin-top:4px;color:#9ca8b5;font-size:11px}
 .guild-switch{position:relative;flex:0 0 auto;width:48px;height:27px}.guild-switch input{position:absolute;opacity:0;width:1px;height:1px}.guild-switch span{position:absolute;inset:0;border-radius:99px;background:#384451;cursor:pointer;transition:.2s}.guild-switch span:before{content:"";position:absolute;left:4px;top:4px;width:19px;height:19px;border-radius:50%;background:#eef0ef;box-shadow:0 2px 5px #0006;transition:.2s}.guild-switch input:checked+span{background:#b88d4e}.guild-switch input:checked+span:before{transform:translateX(21px)}.guild-switch input:focus-visible+span{outline:3px solid #f0d294;outline-offset:3px}
@@ -37,6 +41,7 @@ body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,bo
    <label class="guild-name-label" for="guildNameInput">Guild name</label>
    <input class="guild-name-field" id="guildNameInput" name="guild" maxlength="28" autocomplete="organization" placeholder="e.g. Moonlit Swords" required>
    <span class="guild-name-hint">This name becomes the title on your planner.</span>
+   <div class="guild-preview" aria-live="polite"><span class="guild-preview-sigil" id="guildPreviewSigil" aria-hidden="true">✦</span><span class="guild-preview-copy"><small>Guild emblem preview</small><strong id="guildPreviewName">Your guild name</strong></span></div>
    <label class="guild-motion-choice" for="guildMotionInput"><span class="guild-motion-copy"><b>Ambient animations</b><span>Fish, panda and duck on the planner</span></span><span class="guild-switch"><input id="guildMotionInput" type="checkbox" checked><span aria-hidden="true"></span></span></label>
    <button class="guild-enter" type="submit">Enter the Strategy Hall <span aria-hidden="true">↗</span></button>
    <p class="guild-local-note">Local guild profile · no password or account required</p>
@@ -836,7 +841,10 @@ try{var raw=localStorage.getItem(KEY); if(raw){S=JSON.parse(raw)}}catch(e){}
 var guildProfileKey='straw-guild-profile-v1',guildProfile={name:'',motion:true};
 try{guildProfile=Object.assign(guildProfile,JSON.parse(localStorage.getItem(guildProfileKey)||'{}'))}catch(_){guildProfile={name:'',motion:true}}
 var guildGate=document.querySelector('#guildGate'),guildForm=document.querySelector('#guildEntryForm'),guildInput=document.querySelector('#guildNameInput'),guildMotion=document.querySelector('#guildMotionInput');
-guildInput.value=String(guildProfile.name||'').slice(0,28);guildMotion.checked=guildProfile.motion!==false;
+var guildPreviewName=document.querySelector('#guildPreviewName'),guildPreviewSigil=document.querySelector('#guildPreviewSigil');
+function refreshGuildPreview(){var name=guildInput.value.trim().slice(0,28);guildPreviewName.textContent=name||'Your guild name';guildPreviewSigil.textContent=name?Array.from(name)[0].toUpperCase():'✦'}
+guildInput.addEventListener('input',refreshGuildPreview);
+guildInput.value=String(guildProfile.name||'').slice(0,28);guildMotion.checked=guildProfile.motion!==false;refreshGuildPreview();
 function applyGuildBrand(name){
   var guild=String(name||'').trim().slice(0,28)||'STRAW';
   var heading=document.querySelector('header h1'),sub=document.querySelector('header .sub'),footer=document.querySelector('footer');
@@ -851,7 +859,7 @@ guildForm.addEventListener('submit',function(e){
   e.preventDefault();var name=guildInput.value.trim();if(!name){guildInput.focus();return}
   guildProfile={name:name.slice(0,28),motion:guildMotion.checked};
   try{localStorage.setItem(guildProfileKey,JSON.stringify(guildProfile))}catch(_){/* Entry still works when storage is disabled. */}
-  document.body.classList.toggle('guild-motion-off',!guildProfile.motion);applyGuildBrand(guildProfile.name);guildGate.hidden=true;
+  document.body.classList.toggle('guild-motion-off',!guildProfile.motion);document.body.classList.remove('guild-gate-open');applyGuildBrand(guildProfile.name);guildGate.hidden=true;
 });
 if(!S||!S.players){S=sample()}
 S=normalize(S);
