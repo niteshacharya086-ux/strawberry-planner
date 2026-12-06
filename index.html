@@ -228,7 +228,7 @@ body.wallpaper-surface .tcard.dropx{background:var(--glow)!important}
 .row .nm2{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
 .row .wp{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .wp,.row .chip{user-select:none}
-.row .btn.sm{padding:1px 10px;font-size:12px;box-shadow:1px 1px 0 var(--shd)}
+.row .btn.sm{flex:0 0 auto;min-height:28px;padding:2px 10px;font-size:12px;white-space:nowrap;box-shadow:1px 1px 0 var(--shd)}
 .row{gap:6px}
 .chip{font:700 11px var(--font-body);padding:2px 8px;border-radius:999px;border:1.5px solid var(--edge);color:var(--fg);background:var(--panel);flex:none}
 .tcard{border:2px solid var(--edge);border-left:9px solid var(--accent);border-radius:var(--r-card);background:var(--panel);margin:6px 0;box-shadow:3px 3px 0 var(--shd);overflow:hidden}
@@ -407,10 +407,10 @@ footer{position:relative;min-height:88px;display:flex;align-items:flex-start;jus
 @media (max-width:480px){h1{font-size:40px}.straw-hat{width:31px;height:17px;top:-11px}.panel{padding:14px}.layout>aside>.panel-h:first-child{margin:-14px -14px 2px}.layout>section>.tabs{margin:-14px -14px 0}}
 
 /* ---- players are shown in a colour box for their role, with the full name ---- */
-.rc-tank{--rb:#FF9F43;--rf:#26102F}
-.rc-dps{--rb:#3D6BFF;--rf:#FFFFFF}
-.rc-healer{--rb:#2FD08A;--rf:#26102F}
-.rc-hunter{--rb:#A682FF;--rf:#26102F}
+.rc-tank{--rb:#D59B56;--rf:#241B12}
+.rc-dps{--rb:#4F6FB8;--rf:#FFFFFF}
+.rc-healer{--rb:#47866F;--rf:#FFFFFF}
+.rc-hunter{--rb:#8066A5;--rf:#FFFFFF}
 .row[class*="rc-"],.prow[class*="rc-"]{background:var(--rb);color:var(--rf);border:2px solid var(--edge);box-shadow:2px 2px 0 var(--shd)}
 .row[class*="rc-"]:hover{background:var(--rb);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--shd);border-color:var(--edge)}
 .row[class*="rc-"] .wp,.prow[class*="rc-"] .wp{color:inherit;opacity:.85}
@@ -426,9 +426,8 @@ footer{position:relative;min-height:88px;display:flex;align-items:flex-start;jus
 .row.placed .nm2{opacity:1}
 .prow[class*="rc-"] .px{color:inherit}
 .row.flash[class*="rc-"]{background:var(--rb)!important}
-.row[class*="rc-"] .btn{color:#26102F}
-:root[data-theme="dark"] .row[class*="rc-"] .btn:not(.primary),:root[data-theme="dark"] .prow[class*="rc-"] .btn:not(.primary){background:#fff;color:#26102F;border-color:#26102F;box-shadow:1px 1px 0 #07030B}
-:root[data-theme="dark"] .row[class*="rc-"] .btn:not(.primary):hover,:root[data-theme="dark"] .prow[class*="rc-"] .btn:not(.primary):hover{background:#F4EAF8}
+.row[class*="rc-"] .btn:not(.primary):not(.danger),.prow[class*="rc-"] .btn:not(.primary):not(.danger){background:#F3EBDD;color:#241E16;border:1.5px solid #382D20;box-shadow:1px 1px 0 rgba(0,0,0,.38);font-weight:750}
+.row[class*="rc-"] .btn:not(.primary):not(.danger):hover,.prow[class*="rc-"] .btn:not(.primary):not(.danger):hover{background:#FFF9EC;color:#17130F}
 /* ---- compact rows so every player name is visible as soon as a team is opened ---- */
 #list{max-height:max(420px,74vh)}
 .row{flex-wrap:nowrap;align-items:center}
