@@ -2915,7 +2915,7 @@ var themeButton=$('#bTheme');
 function currentTheme(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function labelThemeButton(){var active=currentTheme();themeButton.textContent='Theme: '+themeLabels[active];themeButton.title='Click to cycle Light, Dark, War Council, and Anime Sketch themes'}
 labelThemeButton();
-var themeTransitionBusy=false,themeEffectByTarget={light:'blinds',dark:'disintegrate',war:'shatter',anime:'blinds'};
+var themeTransitionBusy=false,themeEffectByTarget={light:'water',dark:'wind',war:'shatter',anime:'paper'};
 function changeThemeWithEffect(next){
   var page=document.createElement('div'),before=getComputedStyle(document.body),effect=window.StrawThemeFX&&window.StrawThemeFX[themeEffectByTarget[next]];
   if(!effect||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('straw-planner-theme-v1',next)}catch(_){}applyWallpaper();labelThemeButton();return}
