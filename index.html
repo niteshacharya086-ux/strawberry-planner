@@ -1,9 +1,10 @@
-<!doctype html><html data-theme=dark class=guild-gate-open><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"><link rel="preload" as="image" href="assets/guild-duel-light.jpg" fetchpriority="low">
+<!doctype html><html data-theme=dark class=guild-gate-open><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>(function(){var profile=null,view=null,themes=['light','dark','war','anime'];try{profile=JSON.parse(localStorage.getItem('straw-guild-profile-v1')||'null')}catch(_){}try{view=JSON.parse(sessionStorage.getItem('straw-planner-refresh-view-v1')||'null')}catch(_){}if(profile&&String(profile.name||'').trim()&&!(view&&view.entryOpen)){document.documentElement.classList.add('guild-returning');var saved='';try{saved=localStorage.getItem('straw-planner-theme-v1')||''}catch(_){}document.documentElement.setAttribute('data-theme',themes.indexOf(saved)>=0?saved:'war')}})();</script><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"><link rel="preload" as="image" href="assets/guild-duel-light.jpg" fetchpriority="low">
 <link rel="preload" as="image" href="assets/guild-dark-theme.jpg" fetchpriority="low">
 <link rel="preload" as="image" href="assets/guild-war-council.jpg" fetchpriority="low">
 <link rel="preload" as="image" href="assets/anime-cafe-coastal.png" fetchpriority="low">
 </head><body class="guild-gate-open"><style id="guild-entry-style">
 html.guild-gate-open,body.guild-gate-open{overflow:hidden!important}
+html.guild-returning,html.guild-returning body{overflow:auto!important}html.guild-returning .guild-gate{display:none!important}
 body.guild-motion-off .ambient-life,body.guild-motion-off .ambient-fish-layer,body.guild-motion-off .ambient-runner-layer{display:none!important}
 .guild-gate{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;overflow-x:hidden;overflow-y:auto;background:linear-gradient(135deg,rgba(5,12,20,.72),rgba(13,25,39,.48)),url("assets/guild-login-background.jpg") center/cover no-repeat,#09121d;backdrop-filter:blur(3px);color:#f5f3ed;font-family:var(--font-body,system-ui,sans-serif)}
 .guild-gate[hidden]{display:none}
@@ -939,6 +940,8 @@ function applyGuildBrand(name){
   if(footer)footer.textContent=guild+' · War Council Strategy';document.title=guild+' · War Council';
   var icon=document.querySelector('link[rel="icon"]');if(icon){var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#172033" d="M32 2 60 17v30L32 62 4 47V17z"/><path fill="#e4c47b" d="M32 8 54 20v24L32 56 10 44V20z"/><text x="32" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="bold" fill="#172033">'+guild.slice(0,1).toUpperCase()+'</text></svg>';icon.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 }
+var returningGuild=document.documentElement.classList.contains('guild-returning')&&!!String(guildProfile.name||'').trim();
+if(returningGuild){guildGate.hidden=true;document.body.classList.remove('guild-gate-open');document.documentElement.classList.remove('guild-gate-open','guild-returning');document.body.classList.toggle('guild-motion-off',guildProfile.motion===false)}
 document.querySelector('#bGuildEntry').addEventListener('click',function(){
   guildInput.value=String(guildProfile.name||'').slice(0,28);guildMotion.checked=guildProfile.motion!==false;refreshGuildPreview();
   guildGate.hidden=false;document.body.classList.add('guild-gate-open');document.documentElement.classList.add('guild-gate-open');
@@ -970,13 +973,14 @@ guildForm.addEventListener('submit',function(e){
   guildProfile={name:name.slice(0,28),motion:guildMotion.checked};
   try{localStorage.setItem(guildProfileKey,JSON.stringify(guildProfile))}catch(_){/* Entry still works when storage is disabled. */}
   if(guildProfile.motion){S.wallpaperFishOn=true;S.wallpaperRunnersOn=true;save()}
-  document.body.classList.toggle('guild-motion-off',!guildProfile.motion);document.documentElement.setAttribute('data-theme','war');applyWallpaper();applyGuildBrand(guildProfile.name);if(typeof labelThemeButton==='function')labelThemeButton();
+  document.body.classList.toggle('guild-motion-off',!guildProfile.motion);document.documentElement.setAttribute('data-theme','war');try{localStorage.setItem('straw-planner-theme-v1','war')}catch(_){}applyWallpaper();applyGuildBrand(guildProfile.name);if(typeof labelThemeButton==='function')labelThemeButton();
   var enterButton=guildForm.querySelector('button[type="submit"]');enterButton.disabled=true;
   var finishEntry=function(){enterButton.disabled=false;document.body.classList.remove('guild-gate-open');document.documentElement.classList.remove('guild-gate-open')};
   try{playGuildEntryCut(guildGate,finishEntry)}catch(_){guildGate.style.visibility='';guildGate.hidden=true;finishEntry()}
 });
 if(!S||!S.players){S=sample()}
 S=normalize(S);
+if(returningGuild){applyWallpaper();applyGuildBrand(guildProfile.name)}
 var runnerRestoreKey='straw-runner-restore-v1';
 try{if(guildProfile.motion!==false&&localStorage.getItem(runnerRestoreKey)!=='1'){S.wallpaperRunnersOn=true;localStorage.setItem(runnerRestoreKey,'1');setTimeout(function(){save()},0)}}catch(_){if(guildProfile.motion!==false)S.wallpaperRunnersOn=true}
 (function(){
@@ -2911,7 +2915,7 @@ function labelThemeButton(){var active=currentTheme();themeButton.textContent='T
 labelThemeButton();
 themeButton.onclick=function(){
   var next=themeOrder[(themeOrder.indexOf(currentTheme())+1)%themeOrder.length];
-  document.documentElement.setAttribute('data-theme',next);applyWallpaper();labelThemeButton();
+  document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('straw-planner-theme-v1',next)}catch(_){}applyWallpaper();labelThemeButton();
 };
 
 /* ---------- keyboard ---------- */
@@ -3099,6 +3103,10 @@ if(runnerFooter)runnerFooter.addEventListener('pointerdown',function(e){
     e.preventDefault();runner._sprintRunner();return true;
   });
 },true);
+var refreshViewKey='straw-planner-refresh-view-v1',refreshView=null;
+try{refreshView=JSON.parse(sessionStorage.getItem(refreshViewKey)||'null')}catch(_){}
+window.addEventListener('pagehide',function(){try{sessionStorage.setItem(refreshViewKey,JSON.stringify({entryOpen:!guildGate.hidden,x:window.scrollX||0,y:window.scrollY||0,mapX:wrapEl.scrollLeft||0,mapY:wrapEl.scrollTop||0,mode:currentEditor}))}catch(_){}});
+if(returningGuild&&refreshView){window.requestAnimationFrame(function(){if(refreshView.mode==='video')setEditorMode('video');window.requestAnimationFrame(function(){window.scrollTo(Number(refreshView.x)||0,Number(refreshView.y)||0);wrapEl.scrollLeft=Number(refreshView.mapX)||0;wrapEl.scrollTop=Number(refreshView.mapY)||0})})}
 sizeCanvas();
 })();
 </script>
