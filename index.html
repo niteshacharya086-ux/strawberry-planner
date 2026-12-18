@@ -3012,15 +3012,13 @@ document.querySelectorAll('.ambient-fish').forEach(function(fish){
   fish.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();catchFish()}});
 });
 function updateMapBottomPeek(){
-  var viewport=document.querySelector('#mapScroll');
-  var runway=document.querySelector('#runnerRunway');
   var stage=document.querySelector('#editorStage');
-  if(!viewport||!runway||!stage)return;
-  var mapRect=viewport.getBoundingClientRect();
-  var runwayRect=runway.getBoundingClientRect();
-  var runwayVisible=runwayRect.bottom>0&&runwayRect.top<window.innerHeight&&mapRect.top<window.innerHeight;
-  document.body.style.setProperty('--runner-lane-bottom',(window.innerHeight-runwayRect.bottom+4)+'px');
-  document.body.classList.toggle('map-bottom-peek',runwayVisible&&mapRect.top<window.innerHeight&&!stage.classList.contains('video-mode'));
+  if(!stage)return;
+  // Keep the runners on the viewport edge whenever a wallpaper is active.
+  // The old footer-runway intersection check failed when only the map pane
+  // was scrolled, so the characters stayed hidden even at the bottom of the map.
+  document.body.style.setProperty('--runner-lane-bottom','4px');
+  document.body.classList.toggle('map-bottom-peek',document.body.classList.contains('wallpaper-active')&&!stage.classList.contains('video-mode'));
 }
 var mapPeekFrame=0;
 function scheduleMapBottomPeek(){if(mapPeekFrame)return;mapPeekFrame=window.requestAnimationFrame(function(){mapPeekFrame=0;updateMapBottomPeek()})}
