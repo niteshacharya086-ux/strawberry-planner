@@ -466,6 +466,7 @@ footer{position:relative;min-height:88px;display:flex;align-items:flex-start;jus
 #penw{width:96px}
 #penp{display:inline-block;border-radius:50%;border:2px solid var(--edge);flex:none;background:var(--accent)}
 /* ---- click burst: a small seed pop instead of slashes ---- */
+.piece{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none;will-change:transform,filter,opacity}.piece>.clone{position:absolute;inset:0}
 .fx{position:fixed;z-index:300;pointer-events:none;width:0;height:0}
 .fx b{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:3px solid var(--accent);animation:ring .5s ease-out forwards}
 .fx i,.fx u{display:none}
@@ -775,6 +776,7 @@ body.map-bottom-peek .ambient-runner.sprinting>img.runner-art{animation:runner-s
 <script id="ocr-lang" type="text/plain"></script>
 <!--OCR-DATA-END-->
 
+<script src="assets/theme-transition-effects.js"></script>
 <script>
 (function(){
 'use strict';
@@ -2913,9 +2915,18 @@ var themeButton=$('#bTheme');
 function currentTheme(){return document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 function labelThemeButton(){var active=currentTheme();themeButton.textContent='Theme: '+themeLabels[active];themeButton.title='Click to cycle Light, Dark, War Council, and Anime Sketch themes'}
 labelThemeButton();
+var themeTransitionBusy=false,themeEffectByTarget={light:'blinds',dark:'disintegrate',war:'shatter',anime:'blinds'};
+function changeThemeWithEffect(next){
+  var page=document.createElement('div'),before=getComputedStyle(document.body),effect=window.StrawThemeFX&&window.StrawThemeFX[themeEffectByTarget[next]];
+  if(!effect||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('straw-planner-theme-v1',next)}catch(_){}applyWallpaper();labelThemeButton();return}
+  page.style.cssText='position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:none;background-color:'+before.backgroundColor+';background-image:'+before.backgroundImage+';background-size:'+before.backgroundSize+';background-position:'+before.backgroundPosition+';background-repeat:'+before.backgroundRepeat+';background-attachment:fixed';page.setAttribute('aria-hidden','true');page.inert=true;document.body.appendChild(page);
+  document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('straw-planner-theme-v1',next)}catch(_){}applyWallpaper();labelThemeButton();themeTransitionBusy=true;themeButton.disabled=true;
+  try{effect(page,{onDone:function(){page.remove();themeTransitionBusy=false;themeButton.disabled=false}})}catch(_){page.remove();themeTransitionBusy=false;themeButton.disabled=false}
+}
 themeButton.onclick=function(){
+  if(themeTransitionBusy)return;
   var next=themeOrder[(themeOrder.indexOf(currentTheme())+1)%themeOrder.length];
-  document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('straw-planner-theme-v1',next)}catch(_){}applyWallpaper();labelThemeButton();
+  changeThemeWithEffect(next);
 };
 
 /* ---------- keyboard ---------- */
