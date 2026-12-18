@@ -20,12 +20,12 @@ The launcher opens `http://127.0.0.1:8765/` and serves the planner together with
 
 ### Other platforms
 
-Open `index.html` directly, or serve this folder with any static HTTP server. The hosted GitHub Pages site needs no local server.
+Serve this folder with any static HTTP server. The hosted GitHub Pages site needs no local server. Opening `index.html` directly still works for planning, but screenshot OCR loads its engine files on demand and needs an HTTP origin (the GitHub Pages site or a local server).
 
 ## What’s included
 
 - Separate image and video map editors. Import map images and local video files, then use the playback controls while planning.
-- Player rosters, team assignment, map markers, custom icons, drawing tools, labels, and screenshot roster scanning (OCR).
+- Player rosters, team assignment, map markers, custom icons, drawing tools, labels, and screenshot roster scanning (OCR). OCR engine assets load only when screenshot scanning is first used.
 - Wallpapers, themes, ambient fish and runners, and a full-screen strategy slideshow.
 - Browser-local strategy storage and export/import tools.
 
