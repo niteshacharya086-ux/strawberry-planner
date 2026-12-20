@@ -375,17 +375,55 @@ body.wallpaper-surface .tcard.dropx{background:var(--glow)!important}
 .video-hud #vhVolume{width:clamp(56px,9vw,92px);flex:0 1 92px;min-width:52px}
 .video-hud span{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #mapScroll:fullscreen{display:flex;align-items:center;justify-content:center;background:#000;border-radius:0!important;box-shadow:none!important;overflow:hidden}
-#mapScroll:fullscreen .map{flex:none;max-width:none!important;width:min(100vw,calc(100vh*var(--ar,1.9)))!important;width:min(100vw,calc(100dvh*var(--ar,1.9)))!important}
+#mapScroll:fullscreen .map{flex:none;max-width:none!important;width:min(calc(100vw - var(--vfs-pw,0px)),calc(100vh*var(--ar,1.9)))!important;width:min(calc(100vw - var(--vfs-pw,0px)),calc(100dvh*var(--ar,1.9)))!important}
 #mapScroll:-webkit-full-screen{display:flex;align-items:center;justify-content:center;background:#000;border-radius:0!important;box-shadow:none!important;overflow:hidden}
-#mapScroll:-webkit-full-screen .map{flex:none;max-width:none!important;width:min(100vw,calc(100vh*var(--ar,1.9)))!important;width:min(100vw,calc(100dvh*var(--ar,1.9)))!important}
+#mapScroll:-webkit-full-screen .map{flex:none;max-width:none!important;width:min(calc(100vw - var(--vfs-pw,0px)),calc(100vh*var(--ar,1.9)))!important;width:min(calc(100vw - var(--vfs-pw,0px)),calc(100dvh*var(--ar,1.9)))!important}
 #mapScroll.vfs{display:flex;align-items:center;justify-content:center;background:#000;border-radius:0!important;box-shadow:none!important;overflow:hidden}
-#mapScroll.vfs .map{flex:none;max-width:none!important;width:min(100vw,calc(100vh*var(--ar,1.9)))!important;width:min(100vw,calc(100dvh*var(--ar,1.9)))!important}
+#mapScroll.vfs .map{flex:none;max-width:none!important;width:min(calc(100vw - var(--vfs-pw,0px)),calc(100vh*var(--ar,1.9)))!important;width:min(calc(100vw - var(--vfs-pw,0px)),calc(100dvh*var(--ar,1.9)))!important}
 #mapScroll.vfs{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;z-index:2147483000;aspect-ratio:auto!important}
 .video-hud #vhFull{flex:none;white-space:nowrap}
 #vfsExit{display:none}
 #mapScroll:fullscreen #vfsExit{display:block;position:absolute;top:10px;right:10px;z-index:30;opacity:.8}
 #mapScroll:-webkit-full-screen #vfsExit{display:block;position:absolute;top:10px;right:10px;z-index:30;opacity:.8}
 #mapScroll.vfs #vfsExit{display:block;position:absolute;top:10px;right:10px;z-index:30;opacity:.8}
+#vfsPanel,#vfsToolsBtn{display:none}
+.vfs-head{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--edge,#2a333c);flex:none}
+.vfs-head strong{font-size:14px;letter-spacing:.02em}
+.vfs-sp{flex:1}
+.vfs-body{flex:1;min-height:0;overflow-y:auto;padding:12px;scrollbar-width:thin}
+#vfsBody #toolbar{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+#vfsBody #palette{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#vfsBody #palette>button{width:100%;min-width:0;justify-content:flex-start;white-space:nowrap}
+@keyframes vfsIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#vfsPanel{animation:none!important}}
+#mapScroll:fullscreen #vfsExit{display:none}
+#mapScroll:-webkit-full-screen #vfsExit{display:none}
+#mapScroll.vfs #vfsExit{right:84px}
+#mapScroll.vfs.vfs-right #vfsExit{right:auto;left:84px}
+#mapScroll:fullscreen{justify-content:flex-start}
+#mapScroll:fullscreen .map{margin:0 auto}
+#mapScroll:fullscreen.vfs-tools{--vfs-pw:clamp(230px,24vw,300px)}
+#mapScroll:fullscreen.vfs-tools #vfsPanel{display:flex;flex-direction:column;flex:none;order:-1;width:var(--vfs-pw);height:100%;box-sizing:border-box;background:var(--panel,#151b21);border-right:1px solid var(--edge,#2a333c);z-index:20;animation:vfsIn .22s ease-out}
+#mapScroll:fullscreen.vfs-right.vfs-tools #vfsPanel{order:2;border-right:0;border-left:1px solid var(--edge,#2a333c)}
+#mapScroll:fullscreen #vfsToolsBtn{display:block;position:absolute;top:10px;right:10px;z-index:30;opacity:.92}
+#mapScroll:fullscreen.vfs-right #vfsToolsBtn{right:auto;left:10px}
+@media(max-width:700px){#mapScroll:fullscreen.vfs-tools{--vfs-pw:0px}#mapScroll:fullscreen.vfs-tools #vfsPanel{position:absolute;top:0;bottom:0;left:0;width:min(80vw,300px)}#mapScroll:fullscreen.vfs-right.vfs-tools #vfsPanel{left:auto;right:0}}
+#mapScroll:-webkit-full-screen{justify-content:flex-start}
+#mapScroll:-webkit-full-screen .map{margin:0 auto}
+#mapScroll:-webkit-full-screen.vfs-tools{--vfs-pw:clamp(230px,24vw,300px)}
+#mapScroll:-webkit-full-screen.vfs-tools #vfsPanel{display:flex;flex-direction:column;flex:none;order:-1;width:var(--vfs-pw);height:100%;box-sizing:border-box;background:var(--panel,#151b21);border-right:1px solid var(--edge,#2a333c);z-index:20;animation:vfsIn .22s ease-out}
+#mapScroll:-webkit-full-screen.vfs-right.vfs-tools #vfsPanel{order:2;border-right:0;border-left:1px solid var(--edge,#2a333c)}
+#mapScroll:-webkit-full-screen #vfsToolsBtn{display:block;position:absolute;top:10px;right:10px;z-index:30;opacity:.92}
+#mapScroll:-webkit-full-screen.vfs-right #vfsToolsBtn{right:auto;left:10px}
+@media(max-width:700px){#mapScroll:-webkit-full-screen.vfs-tools{--vfs-pw:0px}#mapScroll:-webkit-full-screen.vfs-tools #vfsPanel{position:absolute;top:0;bottom:0;left:0;width:min(80vw,300px)}#mapScroll:-webkit-full-screen.vfs-right.vfs-tools #vfsPanel{left:auto;right:0}}
+#mapScroll.vfs{justify-content:flex-start}
+#mapScroll.vfs .map{margin:0 auto}
+#mapScroll.vfs.vfs-tools{--vfs-pw:clamp(230px,24vw,300px)}
+#mapScroll.vfs.vfs-tools #vfsPanel{display:flex;flex-direction:column;flex:none;order:-1;width:var(--vfs-pw);height:100%;box-sizing:border-box;background:var(--panel,#151b21);border-right:1px solid var(--edge,#2a333c);z-index:20;animation:vfsIn .22s ease-out}
+#mapScroll.vfs.vfs-right.vfs-tools #vfsPanel{order:2;border-right:0;border-left:1px solid var(--edge,#2a333c)}
+#mapScroll.vfs #vfsToolsBtn{display:block;position:absolute;top:10px;right:10px;z-index:30;opacity:.92}
+#mapScroll.vfs.vfs-right #vfsToolsBtn{right:auto;left:10px}
+@media(max-width:700px){#mapScroll.vfs.vfs-tools{--vfs-pw:0px}#mapScroll.vfs.vfs-tools #vfsPanel{position:absolute;top:0;bottom:0;left:0;width:min(80vw,300px)}#mapScroll.vfs.vfs-right.vfs-tools #vfsPanel{left:auto;right:0}}
 @media(max-width:560px){.video-hud{gap:4px;padding:7px}.video-hud #vhVolume{width:58px;flex-basis:58px;min-width:48px}.video-hud span{font-size:10px}}
 @media(max-width:560px){.video-hud{flex-wrap:wrap;row-gap:6px}.video-hud #vhSeek{order:2;flex:1 1 40%}.video-hud #vhTime{order:3}.video-hud #vhFull{order:4}}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -1886,6 +1924,7 @@ var spaceDown=false;
 function panOn(){return ui.pan||spaceDown}
 function paintPan(){var zm=(S.mapSize||100)>100;wrapEl.classList.toggle('zoomed',zm);var on=!!ui.pan;$('#bPan').classList.toggle('on',on);$('#bPan').setAttribute('aria-pressed',on?'true':'false');wrapEl.style.cursor=panOn()?'grab':'';map.style.touchAction=(on||zm)?'none':''}
 wrapEl.addEventListener('pointerdown',function(e){
+  if(e.target.closest&&e.target.closest('#vfsPanel,#vfsToolsBtn,#vfsExit'))return;
   var auto=(S.mapSize||100)>100&&e.button===0&&!ui.draw&&!ui.tool&&!ui.placing&&!e.target.closest('#layer>*');
   var forced=panOn()||e.button===1;
   if(!forced&&!auto)return;
@@ -1944,6 +1983,7 @@ function setEditorMode(mode){var video=mode==='video';if(!video){if(vfsActive())
 function vfsActive(){return !!(document.fullscreenElement===wrapEl||document.webkitFullscreenElement===wrapEl||wrapEl.classList.contains('vfs'))}
 function vfsRefresh(){
   var on=vfsActive(),txt=on?'Exit fullscreen':'Fullscreen';
+  vfsDock(on);vfsLayout();
   ['#vhFull','#veFull'].forEach(function(s){var b=$(s);if(b){b.textContent=txt;b.setAttribute('aria-label',txt)}});
   requestAnimationFrame(function(){applyMapSize();sizeCanvas()});
 }
@@ -1961,6 +2001,38 @@ function toggleVideoFullscreen(){
   }else wrapEl.classList.add('vfs');
   vfsRefresh();
 }
+/* ---------- fullscreen editing tools: "Tools" button opens a side panel (the real toolbar is moved in and back) ---------- */
+var vfsDockSide='left',vfsToolsOn=false,vfsDocked=false,vfsMoved=[];
+try{vfsDockSide=localStorage.getItem('straw-vfs-dock')==='right'?'right':'left'}catch(_){}
+function vfsSave(){try{localStorage.setItem('straw-vfs-dock',vfsDockSide)}catch(_){}}
+function vfsLayout(){
+  wrapEl.classList.toggle('vfs-tools',vfsActive()&&vfsToolsOn);
+  wrapEl.classList.toggle('vfs-right',vfsDockSide==='right');
+  var b=$('#vfsToolsBtn');if(b){b.classList.toggle('on',vfsToolsOn);b.setAttribute('aria-pressed',vfsToolsOn?'true':'false')}
+  var s=$('#vfsSide');if(s)s.textContent=vfsDockSide==='right'?'Move left':'Move right';
+}
+function vfsDock(on){
+  if(on&&!vfsDocked){
+    vfsDocked=true;vfsToolsOn=false;$('#vfsBody').appendChild(toolbar);
+    vfsMoved=[$('#modalRoot'),$('#toast')].filter(Boolean).map(function(n){return {n:n,p:n.parentNode,s:n.nextSibling}});
+    vfsMoved.forEach(function(o){wrapEl.appendChild(o.n)});
+  }else if(!on&&vfsDocked){
+    vfsDocked=false;vfsToolsOn=false;
+    if(currentEditor==='video')videoTools.appendChild(toolbar);else toolbarHome.insertBefore(toolbar,editorStage);
+    vfsMoved.forEach(function(o){o.p.insertBefore(o.n,o.s&&o.s.parentNode===o.p?o.s:null)});vfsMoved=[];
+  }
+}
+function vfsToolsToggle(show){vfsToolsOn=show;vfsLayout();requestAnimationFrame(function(){applyMapSize();sizeCanvas()})}
+(function(){
+  var pn=document.createElement('aside');pn.id='vfsPanel';pn.setAttribute('aria-label','Editing tools');
+  pn.innerHTML='<div class="vfs-head"><strong>Editing tools</strong><span class="vfs-sp"></span><button type="button" class="btn sm" id="vfsSide"></button><button type="button" class="btn sm" id="vfsHide" aria-label="Hide editing tools">Hide</button></div><div class="vfs-body" id="vfsBody"></div>';
+  var tb=document.createElement('button');tb.type='button';tb.id='vfsToolsBtn';tb.className='btn sm';tb.textContent='Tools';tb.title='Show or hide the editing tools';tb.setAttribute('aria-label','Editing tools');tb.setAttribute('aria-pressed','false');
+  wrapEl.appendChild(pn);wrapEl.appendChild(tb);
+  $('#vfsHide').onclick=function(){vfsToolsToggle(false)};
+  tb.onclick=function(){vfsToolsToggle(!vfsToolsOn)};
+  $('#vfsSide').onclick=function(){vfsDockSide=vfsDockSide==='right'?'left':'right';vfsSave();vfsLayout()};
+  vfsLayout();
+})();
 document.addEventListener('fullscreenchange',vfsRefresh);
 document.addEventListener('webkitfullscreenchange',vfsRefresh);
 (function(){var x=document.createElement('button');x.type='button';x.id='vfsExit';x.className='btn sm';x.textContent='Exit';x.title='Exit fullscreen (Esc or F)';x.setAttribute('aria-label','Exit fullscreen');x.onclick=toggleVideoFullscreen;wrapEl.appendChild(x)})();
