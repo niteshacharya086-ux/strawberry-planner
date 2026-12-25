@@ -474,6 +474,17 @@ body.wallpaper-surface .tcard.dropx{background:var(--glow)!important}
 .an-rng b{text-align:right;font-weight:700}
 .an-link{border:0;background:transparent;color:var(--muted);text-decoration:underline;font-size:12px;cursor:pointer;padding:0 2px 8px}
 @keyframes vfsInR{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+#vfsBody #toolbar{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:8px}
+#vfsBody .tgroup{border-right:0;border-bottom:2px dotted var(--edge);padding:0 0 8px;margin:0}
+#vfsBody .tgroup:last-child{border-bottom:0;padding-bottom:0}
+#vfsBody .tgroup .ctl{width:100%}
+#vfsBody #bImg,#vfsBody #vePlayback{display:none}
+.editor-stage.video-mode #bFullImg{display:none}
+#bFullImg{flex:none;white-space:nowrap}
+#mapScroll:fullscreen.vfs-img #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
+#mapScroll:-webkit-full-screen.vfs-img #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
+#mapScroll.vfs #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
+@media(max-width:700px){#mapScroll:fullscreen.vfs-img #vfsExit{right:150px}#mapScroll:-webkit-full-screen.vfs-img #vfsExit{right:150px}#mapScroll.vfs #vfsExit{right:150px}}
 @media(prefers-reduced-motion:reduce){#vfsPanelR{animation:none!important}}
 #mapScroll:fullscreen{--vfs-lw:0px;--vfs-rw:0px}
 #mapScroll:fullscreen.vfs-tools{--vfs-lw:clamp(230px,22vw,290px);--vfs-pw:calc(var(--vfs-lw) + var(--vfs-rw))}
@@ -832,6 +843,7 @@ body.map-bottom-peek .ambient-runner.sprinting>img.runner-art{animation:runner-s
             <label for="op" class="muted" style="font-size:12px">Opacity</label>
             <input type="range" id="op" min="20" max="100" value="85">
             <button class="btn sm" id="bResetBg" type="button">Reset map</button>
+            <button class="btn sm" id="bFullImg" type="button" aria-label="Fullscreen" title="Fullscreen (F)">Fullscreen</button>
           </span>
           <input type="file" id="fBg" accept="image/*" hidden>
           <input type="file" id="fMark" accept="image/*" hidden>
@@ -2059,7 +2071,7 @@ function vfsActive(){return !!(document.fullscreenElement===wrapEl||document.web
 function vfsRefresh(){
   var on=vfsActive(),txt=on?'Exit fullscreen':'Fullscreen';
   vfsDock(on);vfsLayout();
-  ['#vhFull','#veFull'].forEach(function(s){var b=$(s);if(b){b.textContent=txt;b.setAttribute('aria-label',txt)}});
+  ['#vhFull','#veFull','#bFullImg'].forEach(function(s){var b=$(s);if(b){b.textContent=txt;b.setAttribute('aria-label',txt)}});
   requestAnimationFrame(function(){applyMapSize();sizeCanvas()});
 }
 function toggleVideoFullscreen(){
@@ -2069,7 +2081,7 @@ function toggleVideoFullscreen(){
     if((document.fullscreenElement||document.webkitFullscreenElement)&&ex){try{var r=ex.call(document);if(r&&r.catch)r.catch(function(){})}catch(_){}}
     vfsRefresh();return;
   }
-  if(currentEditor!=='video'||!S.video)return;
+  if(!((currentEditor==='video'&&S.video)||(currentEditor==='image'&&S.bg)))return;
   var rq=wrapEl.requestFullscreen||wrapEl.webkitRequestFullscreen;
   if(rq){
     try{var q=rq.call(wrapEl);if(q&&q.catch)q.catch(function(){wrapEl.classList.add('vfs');vfsRefresh()})}catch(_){wrapEl.classList.add('vfs')}
@@ -2776,6 +2788,7 @@ function vfsSave(){try{localStorage.setItem('straw-vfs-dock',vfsDockSide)}catch(
 function vfsLayout(){
   wrapEl.classList.toggle('vfs-tools',vfsActive()&&vfsToolsOn);
   wrapEl.classList.toggle('vfs-marks',vfsActive()&&vfsMarkOn);
+  wrapEl.classList.toggle('vfs-img',vfsActive()&&currentEditor==='image');
   wrapEl.classList.toggle('vfs-right',vfsDockSide==='right');
   var b=$('#vfsToolsBtn');if(b){b.classList.toggle('on',vfsToolsOn||vfsMarkOn);b.setAttribute('aria-pressed',(vfsToolsOn||vfsMarkOn)?'true':'false')}
   var mb=$('#vfsMarkBtn');if(mb){mb.classList.toggle('on',vfsMarkOn);mb.setAttribute('aria-pressed',vfsMarkOn?'true':'false')}
@@ -2816,6 +2829,7 @@ document.addEventListener('webkitfullscreenchange',vfsRefresh);
 (function(){var x=document.createElement('button');x.type='button';x.id='vfsExit';x.className='btn sm';x.textContent='Exit';x.title='Exit fullscreen (Esc or F)';x.setAttribute('aria-label','Exit fullscreen');x.onclick=toggleVideoFullscreen;wrapEl.appendChild(x)})();
 $('#vhFull').onclick=toggleVideoFullscreen;
 $('#veFull').onclick=toggleVideoFullscreen;
+$('#bFullImg').onclick=toggleVideoFullscreen;
 var vkSpace=false;
 function vkSeekBy(sec){seekCurrentVideo(videoCurrentTime()+sec);if(typeof showVideoHud==='function')showVideoHud()}
 function vkSpeed(dir){
@@ -2831,7 +2845,8 @@ document.addEventListener('keydown',function(e){
   if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey)return;
   var k=e.key;
   if(k==='Escape'&&wrapEl.classList.contains('vfs')){e.preventDefault();e.stopImmediatePropagation();toggleVideoFullscreen();return}
-  if(currentEditor!=='video'||!S.video)return;
+  var imgMode=currentEditor==='image'&&!!S.bg;
+  if(!imgMode&&(currentEditor!=='video'||!S.video))return;
   if(typeof presentationRoot!=='undefined'&&presentationRoot&&!presentationRoot.hidden)return;
   if($('#modalRoot').firstChild)return;
   var t=e.target,tag=(t&&t.tagName)||'';
@@ -2841,6 +2856,7 @@ document.addEventListener('keydown',function(e){
     else if(t.type!=='button'&&t.type!=='checkbox'&&t.type!=='radio')return;
   }
   var low=k.length===1?k.toLowerCase():k,v,cur;
+  if(imgMode&&low!=='f')return;
   if(k===' '||low==='k'){
     if(!e.repeat){if(videoIsPlaying())pauseCurrentVideo();else playCurrentVideo();if(typeof showVideoHud==='function')showVideoHud()}
     if(k===' ')vkSpace=true;
