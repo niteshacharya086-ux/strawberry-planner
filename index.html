@@ -2171,9 +2171,9 @@ var MK=[
  ['i_ex','Exclamation mark','circle','#ef4444',null,'#fff','!'],['i_check','Checkmark','none','#22c55e','check',null,null,1],
  ['i_cross','Cross mark','none','#ef4444','cross',null,null,1],['i_focus','Zoom / focus indicator','none','#fbbf24','magn',null,null,1]
 ];
-MK.forEach(function(m){aDef(m[0],m[1],'stamp',{badge:m[2],c:m[3],svg:m[4]?GS[m[4]]:'',gc:m[5]||'#fff',txt:m[6]||'',halo:!!m[7],hint:'Click the map to place it. Click again to place more.'})});
+MK.forEach(function(m){aDef(m[0],m[1],'stamp',{badge:m[2],c:m[3],svg:m[4]?GS[m[4]]:'',gc:m[5]||'#fff',txt:m[6]||'',halo:!!m[7],hint:'Click the map to place it, as many times as you like.'})});
 aDef('p_tag','Player name tag','stamp',{pill:'tag',c:'#2563eb',tx:'Player',hint:'Click the map to place a name tag, then type the name.'});
-aDef('p_time','Timestamp marker','stamp',{pill:'time',c:'#f59e0b',hint:'Click the map to stamp the current video time.'});
+aDef('p_time','Timestamp marker','stamp',{pill:'time',c:'#f59e0b',hint:'Click the map to stamp the current video time, then type a different time if you want. Double-click it later to edit.'});
 aDef('p_note','Note pin','stamp',{pill:'note',c:'#eab308',tx:'Note',hint:'Click the map to place a note, then type it.'});
 aDef('p_bubble','Speech bubble','stamp',{pill:'bubble',c:'#3b82f6',tx:'Say something',hint:'Click the map to place a bubble, then type the text.'});
 var AGROUPS=[
@@ -2529,13 +2529,15 @@ function aDbl(e){
     if(g){sh=aFind(g.getAttribute('data-id'));if(sh&&ANNO[sh.k].pill&&!sh.lk){e.preventDefault();e.stopPropagation();aEditText(sh)}}
   }
 }
+function aNextNum(){var used={},i,n;for(i=0;i<S.shapes.length;i++){if(S.shapes[i].k==='n_num'){n=parseInt(S.shapes[i].tx,10);if(n>0)used[n]=1}}for(n=1;used[n];n++);return n}
+function aNextLet(){var used={},i,c;for(i=0;i<S.shapes.length;i++){if(S.shapes[i].k==='n_let'){c=String(S.shapes[i].tx||'').toUpperCase();if(/^[A-Z]$/.test(c))used[c]=1}}for(i=0;i<26;i++){c=String.fromCharCode(65+i);if(!used[c])return c}return 'A'}
 function aPlace(def,np){
   var sh=aMk(def,[np]);
-  if(def.id==='n_num')sh.tx=String(anno.num++);
-  if(def.id==='n_let')sh.tx=String.fromCharCode(65+(anno.let++%26));
+  if(def.id==='n_num')sh.tx=String(aNextNum());
+  if(def.id==='n_let')sh.tx=aNextLet();
   if(def.pill==='time')sh.tx=aFmtTime(videoCurrentTime());
   aCommitNew(sh);
-  if(def.pill==='tag'||def.pill==='note'||def.pill==='bubble')aEditText(sh);
+  if(def.pill==='tag'||def.pill==='note'||def.pill==='bubble'||def.pill==='time')aEditText(sh);
 }
 function aCloseEdit(){if(anno.edit){var n=anno.edit;anno.edit=null;if(n.parentNode)n.parentNode.removeChild(n)}}
 function aEditText(sh){
@@ -2626,7 +2628,6 @@ function aScaleSel(sh,f){
 }
 function aAct(a){
   var sh=anno.sel?aFind(anno.sel):null,c;
-  if(a==='renum'){anno.num=1;anno.let=0;toast('Numbering and lettering start again from 1 and A.');return}
   if(a==='showall'){if(S.shapes.some(function(x){return x.hd}))aMut(function(){S.shapes.forEach(function(x){x.hd=0})});return}
   if(a==='clear'){
     if(!S.shapes.length)return;
@@ -2718,14 +2719,13 @@ function annoBuildPanel(){
     '<label class="an-rng"><span>Opacity</span><input type="range" id="anO" min="10" max="100" step="5"><b id="anOv"></b></label>'+
     '</div></details>';
   AGROUPS.forEach(function(g){
-    h+='<details class="an-sec" open><summary>'+aE(g.label)+'</summary><div class="an-grid">'+g.t.map(aTool).join('')+'</div>'+
-      (g.id==='people'?'<button type="button" class="an-link" data-a="renum">Reset numbering</button>':'')+'</details>';
+    h+='<details class="an-sec" open><summary>'+aE(g.label)+'</summary><div class="an-grid">'+g.t.map(aTool).join('')+'</div></details>';
   });
   body.innerHTML=h;
   var P=$('#vfsPanelR');
   P.addEventListener('click',function(e){
     var el=e.target.closest?e.target.closest('[data-t],[data-a],[data-c],[data-fc],[data-fm],[data-d]'):null;if(!el||el.disabled)return;
-    if(el.hasAttribute('data-t')){annoSetTool(el.getAttribute('data-t'));return}
+    if(el.hasAttribute('data-t')){var tt=el.getAttribute('data-t');annoSetTool(tt!=='select'&&tt===anno.tool?'select':tt);return}
     if(el.hasAttribute('data-a')){aAct(el.getAttribute('data-a'));return}
     anno.styleHist=false;
     if(el.hasAttribute('data-c'))aStyle('c',el.getAttribute('data-c'));
@@ -2762,6 +2762,7 @@ function annoSyncUI(){
   if(anno.tool==='select')txt=sh?'Selected: '+ANNO[sh.k].label+'. Drag to move it. Use the handles to resize or rotate. '+(sh.lk?'It is locked.':''):'Select: click a marker or shape to edit it.';
   else if(def)txt=def.label+': '+(def.hint||(def.kind==='poly'?'Click to add points. Double-click or press Enter to finish. Esc cancels.':def.kind==='free'?'Press and drag on the map to paint.':'Drag on the map to draw.'));
   else txt='Pick a marker, shape or line below.';
+  if(def&&anno.tool!=='select')txt+=' Click the tool again to switch it off.';
   $('#anStatus').textContent=txt;
 }
 document.addEventListener('keydown',function(e){
