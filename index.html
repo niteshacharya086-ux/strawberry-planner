@@ -1,4 +1,9 @@
-<!doctype html><html data-theme=dark class=guild-gate-open><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>(function(){var profile=null,view=null,themes=['light','dark','war','anime'];try{profile=JSON.parse(localStorage.getItem('straw-guild-profile-v1')||'null')}catch(_){}try{view=JSON.parse(sessionStorage.getItem('straw-planner-refresh-view-v1')||'null')}catch(_){}if(profile&&String(profile.name||'').trim()&&view&&!view.entryOpen){document.documentElement.classList.add('guild-returning');var saved='';try{saved=localStorage.getItem('straw-planner-theme-v1')||''}catch(_){}document.documentElement.setAttribute('data-theme',themes.indexOf(saved)>=0?saved:'war')}})();</script><title>STRAW Strategic Planner</title><meta name="referrer" content="origin"><link rel="preload" as="image" href="assets/guild-duel-light.jpg" fetchpriority="low">
+<!doctype html><html data-theme=dark class=guild-gate-open><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/svg+xml" href="assets/straw-logo.svg"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>(function(){var profile=null,view=null,themes=['light','dark','war','anime'];try{profile=JSON.parse(localStorage.getItem('straw-guild-profile-v1')||'null')}catch(_){}try{view=JSON.parse(sessionStorage.getItem('straw-planner-refresh-view-v1')||'null')}catch(_){}if(profile&&String(profile.name||'').trim()&&view&&!view.entryOpen){document.documentElement.classList.add('guild-returning');var saved='';try{saved=localStorage.getItem('straw-planner-theme-v1')||''}catch(_){}document.documentElement.setAttribute('data-theme',themes.indexOf(saved)>=0?saved:'war')}})();</script><title>STRAW Strategic Planner</title><meta name="referrer" content="origin">
+<meta name="theme-color" content="#101316">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>(function(){try{var d=document.documentElement,k='straw-ui-mode',q=location.search.match(/[?&]ui=(mobile|desktop|auto)/),p=null,t=false;if(q){try{if(q[1]==='auto')localStorage.removeItem(k);else localStorage.setItem(k,q[1])}catch(_){}}try{p=localStorage.getItem(k)}catch(_){}try{t=matchMedia('(pointer:coarse)').matches&&(innerWidth<=820||innerHeight<=520)}catch(_){}d.classList.toggle('mobile-ui',p==='mobile'||(p!=='desktop'&&t))}catch(_){}})()</script><link rel="preload" as="image" href="assets/guild-duel-light.jpg" fetchpriority="low">
 <link rel="preload" as="image" href="assets/guild-dark-theme.jpg" fetchpriority="low">
 <link rel="preload" as="image" href="assets/guild-war-council.jpg" fetchpriority="low">
 <link rel="preload" as="image" href="assets/anime-cafe-coastal.png" fetchpriority="low">
@@ -481,6 +486,45 @@ body.wallpaper-surface .tcard.dropx{background:var(--glow)!important}
 #vfsBody #bImg,#vfsBody #vePlayback{display:none}
 .editor-stage.video-mode #bFullImg{display:none}
 #bFullImg{flex:none;white-space:nowrap}
+#mobNav,#mobBack,#bLayout{display:none}
+html.mobile-ui{--mnav:68px}
+html.mobile-ui body{padding:0 max(10px,env(safe-area-inset-right,0px)) calc(var(--mnav) + 18px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));font-size:15px}
+html.mobile-ui .ambient-life,html.mobile-ui .ambient-fish-layer,html.mobile-ui .ambient-runner-layer{display:none!important}
+html.mobile-ui .wrap{gap:10px;max-width:none}
+html.mobile-ui .wrap>header{position:sticky;top:0;z-index:45;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px;margin:0 -10px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 8px;background:var(--bg);border-bottom:2px solid var(--edge)}
+html.mobile-ui h1{font-size:30px;text-shadow:2px 2px 0 var(--shd)}
+html.mobile-ui .brand{gap:10px}
+html.mobile-ui .sub{font-size:13px;margin:3px 0 0}
+html.mobile-ui .tag{display:none}
+html.mobile-ui .layout{display:flex;flex-direction:column;gap:10px}
+html.mobile-ui .panel{padding:10px;border-radius:14px;box-shadow:3px 3px 0 var(--shd);gap:10px}
+html.mobile-ui .layout>section>.tabs{margin:-10px -10px 0;padding:8px 10px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+html.mobile-ui .layout>section>.tabs::-webkit-scrollbar{display:none}
+html.mobile-ui .tab{flex:none;min-height:40px;padding:8px 14px}
+html.mobile-ui .layout>aside>.panel-h:first-child{margin:-10px -10px 2px}
+html.mobile-ui .btn{min-height:42px;padding-inline:14px}
+html.mobile-ui .btn.sm{min-height:38px}
+html.mobile-ui .tbtn{min-height:42px}
+html.mobile-ui input[type=text],html.mobile-ui input[type=search],html.mobile-ui input:not([type]),html.mobile-ui textarea,html.mobile-ui select{font-size:16px}
+html.mobile-ui input[type=range]{min-height:32px}
+html.mobile-ui #bLayout{display:block}
+html.mobile-ui #toast{bottom:calc(var(--mnav) + 14px + env(safe-area-inset-bottom,0px))}
+html.mobile-ui #mobNav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:2px;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));background:var(--panel);border-top:2px solid var(--edge);box-shadow:0 -4px 16px rgba(0,0,0,.3)}
+html.mobile-ui #mobNav button{flex:1;min-width:0;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:transparent;color:var(--fg);font:600 11px/1.1 var(--font-body,system-ui,sans-serif);padding:4px 2px;cursor:pointer}
+html.mobile-ui #mobNav button svg{width:24px;height:24px}
+html.mobile-ui #mobNav button.on{background:var(--seed);color:#26102F}
+#mobBack.show{display:block;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;padding:10px 16px;border-radius:999px;border:2px solid var(--edge);background:var(--panel);color:var(--fg);font-weight:700;box-shadow:2px 2px 0 var(--shd);cursor:pointer}
+html.mobile-ui .wrap>header .btns,html.mobile-ui .layout>aside.panel,html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{position:fixed;left:0;right:0;bottom:calc(var(--mnav) + env(safe-area-inset-bottom,0px));z-index:55;margin:0;box-sizing:border-box;max-height:var(--mob-sheet-max,52vh);overflow:auto;border:2px solid var(--edge);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transform:translateY(110%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+html.mobile-ui.mobile-ui.mobile-ui .wrap>header .btns,html.mobile-ui.mobile-ui.mobile-ui .layout>aside.panel,html.mobile-ui.mobile-ui.mobile-ui .layout>section>#toolbar,html.mobile-ui.mobile-ui.mobile-ui #videoTools>#toolbar{background-color:var(--panel)!important;background-image:none!important}
+html.mobile-ui .wrap>header .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;max-height:60vh}
+html.mobile-ui .wrap>header .btns .btn{width:100%}
+html.mobile-ui .layout>aside.panel{padding:10px}
+html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{padding:12px;gap:8px}
+html.mobile-ui .layout>section>#toolbar::before,html.mobile-ui #videoTools>#toolbar::before{content:"Tools";flex:1 0 100%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html.mobile-ui #list{max-height:none}
+html.mobile-ui #vfsToolsBtn,html.mobile-ui #vfsMarkBtn,html.mobile-ui #vfsExit{padding-inline:10px;min-height:36px}
+html.mobile-ui[data-mob-sheet="menu"] .wrap>header .btns,html.mobile-ui[data-mob-sheet="members"] .layout>aside.panel,html.mobile-ui[data-mob-sheet="tools"] .layout>section>#toolbar,html.mobile-ui[data-mob-sheet="tools"] #videoTools>#toolbar{transform:none;visibility:visible;transition:transform .22s ease}
+@media(prefers-reduced-motion:reduce){html.mobile-ui .wrap>header .btns,html.mobile-ui .layout>aside.panel,html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{transition:none}}
 #mapScroll:fullscreen.vfs-img #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
 #mapScroll:-webkit-full-screen.vfs-img #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
 #mapScroll.vfs #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
@@ -2781,6 +2825,84 @@ document.addEventListener('keydown',function(e){
 },true);
 aInitSvg();
 annoRender(true);
+/* ---------- phone layout: detection, bottom bar and sheets (the desktop layout is untouched) ---------- */
+var MOBKEY='straw-ui-mode',mobTimer=null;
+function mobPref(){try{var v=localStorage.getItem(MOBKEY);return v==='mobile'||v==='desktop'?v:'auto'}catch(_){return 'auto'}}
+function mobAuto(){try{return matchMedia('(pointer:coarse)').matches&&(innerWidth<=820||innerHeight<=520)}catch(_){return false}}
+function mobIs(){return document.documentElement.classList.contains('mobile-ui')}
+function mobHint(h){
+  if(!mobIs())return h;
+  return h.replace(/^Click /,'Tap ').replace(/ (Press|Hold) [^.]*\./,'').replace('Drag players from the list to place them on the battle map.','Open Members, tap Place on a player, then tap the map.');
+}
+function mobFit(){
+  var st=$('#editorStage'),nv=$('#mobNav');
+  if(!st||!nv)return;
+  var avail=window.innerHeight-(nv.offsetHeight||68)-st.getBoundingClientRect().bottom-10,
+      max=Math.round(Math.max(190,Math.min(avail,window.innerHeight*.62)));
+  document.documentElement.style.setProperty('--mob-sheet-max',max+'px');
+}
+function mobShowMap(){
+  var s=document.querySelector('.layout>section');if(!s)return;
+  window.scrollTo({top:Math.max(0,s.getBoundingClientRect().top+window.pageYOffset-64),behavior:'smooth'});
+}
+function mobSync(){
+  var cur=document.documentElement.getAttribute('data-mob-sheet')||'',n=$('#mobNav'),bk=$('#mobBack');
+  if(n)[].forEach.call(n.querySelectorAll('button[data-m]'),function(b){var m=b.getAttribute('data-m');b.classList.toggle('on',m===cur||(m==='map'&&!cur))});
+  if(bk)bk.classList.toggle('show',!mobIs()&&mobPref()==='desktop'&&mobAuto());
+}
+function mobSheet(name){
+  var h=document.documentElement,cur=h.getAttribute('data-mob-sheet')||'';
+  if(!name||name===cur)h.removeAttribute('data-mob-sheet');
+  else{h.setAttribute('data-mob-sheet',name);if(name==='members'||name==='tools'){mobFit();mobShowMap();setTimeout(mobFit,450)}}
+  mobSync();
+}
+function mobApply(){
+  var p=mobPref(),on=p==='mobile'||(p!=='desktop'&&mobAuto());
+  document.documentElement.classList.toggle('mobile-ui',on);
+  if(!on)document.documentElement.removeAttribute('data-mob-sheet');
+  else if(document.documentElement.getAttribute('data-mob-sheet')==='members'||document.documentElement.getAttribute('data-mob-sheet')==='tools')mobFit();
+  mobSync();
+}
+function mobFull(){
+  if(!((currentEditor==='video'&&S.video)||(currentEditor==='image'&&S.bg))){toast('Add a map image or a video first, then use Full screen.');return}
+  mobSheet('');toggleVideoFullscreen();
+}
+(function(){
+  var ic={
+    map:'<path d="M9 4 3 6.5v13L9 17m0-13 6 2.5M9 4v13m6-10.5L21 4v13l-6 2.5m0-13v13"/>',
+    members:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.3c1.8.9 3 2.7 3 4.7"/>',
+    tools:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19l-4 1z"/>',
+    full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    menu:'<path d="M4 7h16M4 12h16M4 17h16"/>'
+  },nav=document.createElement('nav'),bl=document.createElement('button'),bk=document.createElement('button'),btns=document.querySelector('.wrap .btns');
+  nav.id='mobNav';nav.setAttribute('aria-label','Main');
+  nav.innerHTML=['map|Map','members|Members','tools|Tools','full|Full screen','menu|Menu'].map(function(s){var a=s.split('|');return '<button type="button" data-m="'+a[0]+'" aria-label="'+a[1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[a[0]]+'</svg><span>'+a[1]+'</span></button>'}).join('');
+  document.body.appendChild(nav);
+  nav.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-m]');if(!b)return;
+    var m=b.getAttribute('data-m');
+    if(m==='map'){mobSheet('');window.scrollTo({top:0,behavior:'smooth'})}
+    else if(m==='full')mobFull();
+    else mobSheet(m);
+  });
+  bl.type='button';bl.className='btn';bl.id='bLayout';bl.textContent='Use desktop layout';
+  if(btns)btns.appendChild(bl);
+  bl.onclick=function(){try{localStorage.setItem(MOBKEY,'desktop')}catch(_){}mobApply();toast('Desktop layout. Tap "Mobile layout" at the bottom right to come back.')};
+  bk.type='button';bk.id='mobBack';bk.textContent='Mobile layout';
+  bk.onclick=function(){try{localStorage.removeItem(MOBKEY)}catch(_){}mobApply()};
+  document.body.appendChild(bk);
+  document.addEventListener('click',function(e){
+    if(!mobIs())return;
+    var cur=document.documentElement.getAttribute('data-mob-sheet');
+    if(cur==='members'&&e.target.closest('.layout>aside button'))setTimeout(function(){if(ui.placing)mobSheet('')},0);
+    else if(cur==='tools'&&e.target.closest('#toolbar button'))setTimeout(function(){if(ui.tool||ui.draw)mobSheet('')},0);
+    else if(cur==='menu'&&e.target.closest('.wrap .btns .btn')&&e.target.id!=='bLayout')setTimeout(function(){mobSheet('')},0);
+  },true);
+  var mh=$('#mapHint');if(mh&&window.MutationObserver)new MutationObserver(function(){if(!mobIs())return;var h=mh.textContent,n=mobHint(h);if(n!==h)mh.textContent=n}).observe(mh,{childList:true,characterData:true,subtree:true});
+  function soon(){clearTimeout(mobTimer);mobTimer=setTimeout(mobApply,150)}
+  window.addEventListener('resize',soon);window.addEventListener('orientationchange',soon);
+  mobApply();
+})();
 /* ---------- fullscreen editing tools: "Tools" button opens a side panel (the real toolbar is moved in and back) ---------- */
 var vfsDockSide='left',vfsToolsOn=false,vfsMarkOn=false,vfsDocked=false,vfsMoved=[];
 try{vfsDockSide=localStorage.getItem('straw-vfs-dock')==='right'?'right':'left'}catch(_){}
