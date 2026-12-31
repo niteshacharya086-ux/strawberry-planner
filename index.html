@@ -514,8 +514,8 @@ html.mobile-ui #mobNav button{flex:1;min-width:0;min-height:52px;display:flex;fl
 html.mobile-ui #mobNav button svg{width:24px;height:24px}
 html.mobile-ui #mobNav button.on{background:var(--seed);color:#26102F}
 #mobBack.show{display:block;position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;padding:10px 16px;border-radius:999px;border:2px solid var(--edge);background:var(--panel);color:var(--fg);font-weight:700;box-shadow:2px 2px 0 var(--shd);cursor:pointer}
-html.mobile-ui .wrap>header .btns,html.mobile-ui .layout>aside.panel,html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{position:fixed;left:0;right:0;bottom:calc(var(--mnav) + env(safe-area-inset-bottom,0px));z-index:55;margin:0;box-sizing:border-box;max-height:var(--mob-sheet-max,52vh);overflow:auto;border:2px solid var(--edge);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transform:translateY(110%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
-html.mobile-ui.mobile-ui.mobile-ui .wrap>header .btns,html.mobile-ui.mobile-ui.mobile-ui .layout>aside.panel,html.mobile-ui.mobile-ui.mobile-ui .layout>section>#toolbar,html.mobile-ui.mobile-ui.mobile-ui #videoTools>#toolbar{background-color:var(--panel)!important;background-image:none!important}
+html.mobile-ui .wrap>header .btns,html.mobile-ui .layout>aside.panel,html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{position:fixed;left:0;right:0;bottom:calc(var(--mnav) + env(safe-area-inset-bottom,0px));z-index:55;margin:0;box-sizing:border-box;max-height:var(--mob-sheet-max,52vh);overflow:auto;border:2px solid var(--edge);border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transform:translateY(110%);visibility:hidden;transition:transform .32s cubic-bezier(.22,1,.36,1),visibility 0s linear .32s}
+html.mobile-ui.mobile-ui.mobile-ui .wrap>header .btns,html.mobile-ui.mobile-ui.mobile-ui .layout>aside.panel,html.mobile-ui.mobile-ui.mobile-ui .layout>section>#toolbar,html.mobile-ui.mobile-ui.mobile-ui #videoTools>#toolbar{background-color:var(--panel)!important;background-image:linear-gradient(var(--edge),var(--edge))!important;background-repeat:no-repeat!important;background-size:44px 5px!important;background-position:center 9px!important}
 html.mobile-ui .wrap>header .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;max-height:60vh}
 html.mobile-ui .wrap>header .btns .btn{width:100%}
 html.mobile-ui .layout>aside.panel{padding:10px}
@@ -523,8 +523,27 @@ html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{padd
 html.mobile-ui .layout>section>#toolbar::before,html.mobile-ui #videoTools>#toolbar::before{content:"Tools";flex:1 0 100%;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 html.mobile-ui #list{max-height:none}
 html.mobile-ui #vfsToolsBtn,html.mobile-ui #vfsMarkBtn,html.mobile-ui #vfsExit{padding-inline:10px;min-height:36px}
-html.mobile-ui[data-mob-sheet="menu"] .wrap>header .btns,html.mobile-ui[data-mob-sheet="members"] .layout>aside.panel,html.mobile-ui[data-mob-sheet="tools"] .layout>section>#toolbar,html.mobile-ui[data-mob-sheet="tools"] #videoTools>#toolbar{transform:none;visibility:visible;transition:transform .22s ease}
+html.mobile-ui[data-mob-sheet="menu"] .wrap>header .btns,html.mobile-ui[data-mob-sheet="members"] .layout>aside.panel,html.mobile-ui[data-mob-sheet="tools"] .layout>section>#toolbar,html.mobile-ui[data-mob-sheet="tools"] #videoTools>#toolbar{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,1,.36,1)}
 @media(prefers-reduced-motion:reduce){html.mobile-ui .wrap>header .btns,html.mobile-ui .layout>aside.panel,html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{transition:none}}
+html.mobile-ui .wrap>header .btns,html.mobile-ui .layout>aside.panel,html.mobile-ui .layout>section>#toolbar,html.mobile-ui #videoTools>#toolbar{padding-top:24px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.mobile-ui .layout>aside>.panel-h:first-child{margin-top:0}
+html.mobile-ui{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+html.mobile-ui button,html.mobile-ui .btn,html.mobile-ui .tab,html.mobile-ui .tbtn,html.mobile-ui summary,html.mobile-ui label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@keyframes mobNavIn{from{transform:translateY(105%)}to{transform:none}}
+html.mobile-ui #mobNav{animation:mobNavIn .45s cubic-bezier(.22,1,.36,1) backwards;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+html.mobile-ui #mobNav button{transition:background-color .2s ease,color .2s ease,transform .14s ease}
+html.mobile-ui #mobNav button:active{transform:scale(.93)}
+#mobHintBar{display:none}
+html.mobile-ui #mobHintBar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(var(--mnav) + 10px + env(safe-area-inset-bottom,0px));z-index:48;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--panel);border:2px solid var(--edge);box-shadow:0 6px 18px rgba(0,0,0,.35);font-weight:600;font-size:14px;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .22s ease,transform .32s cubic-bezier(.22,1,.36,1)}
+html.mobile-ui #mobHintBar.show{opacity:1;transform:none;pointer-events:auto}
+html.mobile-ui #mobHintTxt{flex:1;min-width:0;line-height:1.3}
+html.mobile-ui #mobHintX{flex:none}
+html.mobile-ui[data-mob-sheet] #mobHintBar,html.mobile-ui.mob-kbd #mobHintBar{opacity:0;pointer-events:none}
+html.mobile-ui.mob-hint #toast{bottom:calc(var(--mnav) + 78px + env(safe-area-inset-bottom,0px))}
+html.mobile-ui.mob-kbd #mobNav{transform:translateY(105%)}
+html.mobile-ui.mob-kbd .wrap>header .btns,html.mobile-ui.mob-kbd .layout>aside.panel,html.mobile-ui.mob-kbd .layout>section>#toolbar,html.mobile-ui.mob-kbd #videoTools>#toolbar{bottom:0}
+@supports(height:1dvh){html.mobile-ui .wrap>header .btns{max-height:60dvh}}
+@media(prefers-reduced-motion:reduce){html.mobile-ui #mobNav,html.mobile-ui #mobHintBar,html.mobile-ui #mobNav button{animation:none;transition:none}}
 #mapScroll:fullscreen.vfs-img #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
 #mapScroll:-webkit-full-screen.vfs-img #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
 #mapScroll.vfs #vfsExit{display:block;position:absolute;top:10px;right:calc(var(--vfs-rw,0px) + 84px);z-index:30;opacity:.8}
@@ -2834,16 +2853,15 @@ function mobHint(h){
   if(!mobIs())return h;
   return h.replace(/^Click /,'Tap ').replace(/ (Press|Hold) [^.]*\./,'').replace('Drag players from the list to place them on the battle map.','Open Members, tap Place on a player, then tap the map.');
 }
-function mobFit(){
-  var st=$('#editorStage'),nv=$('#mobNav');
-  if(!st||!nv)return;
-  var avail=window.innerHeight-(nv.offsetHeight||68)-st.getBoundingClientRect().bottom-10,
-      max=Math.round(Math.max(190,Math.min(avail,window.innerHeight*.62)));
+function mobPlace(){
+  var sec=document.querySelector('.layout>section'),st=$('#editorStage'),nv=$('#mobNav'),hd=document.querySelector('.wrap>header');
+  if(!sec||!st||!nv)return;
+  var y=window.pageYOffset,maxY=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),hh=hd?hd.offsetHeight:64,
+      want=Math.min(maxY,Math.max(0,sec.getBoundingClientRect().top+y-hh-8)),
+      room=window.innerHeight-(nv.offsetHeight||68)-(st.getBoundingClientRect().bottom+y-want)-10,
+      max=Math.round(Math.max(190,Math.min(room,window.innerHeight*.62)));
   document.documentElement.style.setProperty('--mob-sheet-max',max+'px');
-}
-function mobShowMap(){
-  var s=document.querySelector('.layout>section');if(!s)return;
-  window.scrollTo({top:Math.max(0,s.getBoundingClientRect().top+window.pageYOffset-64),behavior:'smooth'});
+  if(Math.abs(want-y)>24)window.scrollTo({top:want,behavior:'smooth'});
 }
 function mobSync(){
   var cur=document.documentElement.getAttribute('data-mob-sheet')||'',n=$('#mobNav'),bk=$('#mobBack');
@@ -2853,14 +2871,13 @@ function mobSync(){
 function mobSheet(name){
   var h=document.documentElement,cur=h.getAttribute('data-mob-sheet')||'';
   if(!name||name===cur)h.removeAttribute('data-mob-sheet');
-  else{h.setAttribute('data-mob-sheet',name);if(name==='members'||name==='tools'){mobFit();mobShowMap();setTimeout(mobFit,450)}}
+  else{if(name==='members'||name==='tools')mobPlace();h.setAttribute('data-mob-sheet',name)}
   mobSync();
 }
 function mobApply(){
   var p=mobPref(),on=p==='mobile'||(p!=='desktop'&&mobAuto());
   document.documentElement.classList.toggle('mobile-ui',on);
   if(!on)document.documentElement.removeAttribute('data-mob-sheet');
-  else if(document.documentElement.getAttribute('data-mob-sheet')==='members'||document.documentElement.getAttribute('data-mob-sheet')==='tools')mobFit();
   mobSync();
 }
 function mobFull(){
@@ -2898,7 +2915,45 @@ function mobFull(){
     else if(cur==='tools'&&e.target.closest('#toolbar button'))setTimeout(function(){if(ui.tool||ui.draw)mobSheet('')},0);
     else if(cur==='menu'&&e.target.closest('.wrap .btns .btn')&&e.target.id!=='bLayout')setTimeout(function(){mobSheet('')},0);
   },true);
-  var mh=$('#mapHint');if(mh&&window.MutationObserver)new MutationObserver(function(){if(!mobIs())return;var h=mh.textContent,n=mobHint(h);if(n!==h)mh.textContent=n}).observe(mh,{childList:true,characterData:true,subtree:true});
+  var mh=$('#mapHint'),hb=document.createElement('div'),kb=null;
+  hb.id='mobHintBar';hb.setAttribute('role','status');
+  hb.innerHTML='<span id="mobHintTxt"></span><button type="button" class="btn sm" id="mobHintX" aria-label="Stop the current tool">Stop</button>';
+  document.body.appendChild(hb);
+  function hintSync(){
+    var on=mobIs()&&!!(ui.tool||ui.draw||ui.placing);
+    $('#mobHintTxt').textContent=mh?mh.textContent:'';
+    hb.classList.toggle('show',on);document.documentElement.classList.toggle('mob-hint',on);
+  }
+  $('#mobHintX').onclick=function(){document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));setTimeout(hintSync,0)};
+  if(mh&&window.MutationObserver)new MutationObserver(function(){if(!mobIs())return;var h=mh.textContent,n=mobHint(h);if(n!==h){mh.textContent=n;return}hintSync()}).observe(mh,{childList:true,characterData:true,subtree:true});
+  function grab(sheet,name){
+    if(!sheet)return;
+    var sy=0,dy=0,t0=0,on=false;
+    sheet.addEventListener('touchstart',function(e){
+      if(!mobIs()||e.touches.length!==1||(document.documentElement.getAttribute('data-mob-sheet')||'')!==name)return;
+      var t=e.touches[0];if(t.clientY-sheet.getBoundingClientRect().top>34)return;
+      on=true;sy=t.clientY;dy=0;t0=e.timeStamp;sheet.style.transition='none';
+    },{passive:true});
+    sheet.addEventListener('touchmove',function(e){
+      if(!on)return;
+      dy=Math.max(0,e.touches[0].clientY-sy);sheet.style.transform='translateY('+dy+'px)';
+      if(e.cancelable)e.preventDefault();
+    },{passive:false});
+    function end(e){
+      if(!on)return;on=false;
+      var v=dy/Math.max(1,e.timeStamp-t0);
+      sheet.style.transition='';sheet.style.transform='';
+      if(dy>80||v>.6)mobSheet('');
+    }
+    sheet.addEventListener('touchend',end);sheet.addEventListener('touchcancel',end);
+  }
+  grab(document.querySelector('.layout>aside.panel'),'members');grab($('#toolbar'),'tools');grab(btns,'menu');
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(mobIs()&&t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)&&!/^(range|checkbox|radio|button|color|file)$/.test(t.type||'')){clearTimeout(kb);document.documentElement.classList.add('mob-kbd')}
+  });
+  document.addEventListener('focusout',function(){clearTimeout(kb);kb=setTimeout(function(){document.documentElement.classList.remove('mob-kbd')},120)});
+  window.addEventListener('orientationchange',function(){setTimeout(function(){var c=document.documentElement.getAttribute('data-mob-sheet');if(c==='members'||c==='tools')mobPlace()},400)});
   function soon(){clearTimeout(mobTimer);mobTimer=setTimeout(mobApply,150)}
   window.addEventListener('resize',soon);window.addEventListener('orientationchange',soon);
   mobApply();
